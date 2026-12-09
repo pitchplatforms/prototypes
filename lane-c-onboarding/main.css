@@ -19830,6 +19830,9 @@ body.ns-panel-expanded .pitchin-icon-up-arrow {
 .tw-ml-2\.5 {
   margin-left: 0.625rem;
 }
+.tw-ml-3 {
+  margin-left: 0.75rem;
+}
 .tw-ml-4 {
   margin-left: 1rem;
 }
@@ -20463,11 +20466,17 @@ body.ns-panel-expanded .pitchin-icon-up-arrow {
 .tw-w-\[10\%\] {
   width: 10%;
 }
+.tw-w-\[100px\] {
+  width: 100px;
+}
 .tw-w-\[100vw\] {
   width: 100vw;
 }
 .tw-w-\[104px\] {
   width: 104px;
+}
+.tw-w-\[110px\] {
+  width: 110px;
 }
 .tw-w-\[116px\] {
   width: 116px;
@@ -20484,8 +20493,14 @@ body.ns-panel-expanded .pitchin-icon-up-arrow {
 .tw-w-\[130px\] {
   width: 130px;
 }
+.tw-w-\[136px\] {
+  width: 136px;
+}
 .tw-w-\[14\%\] {
   width: 14%;
+}
+.tw-w-\[140px\] {
+  width: 140px;
 }
 .tw-w-\[15\%\] {
   width: 15%;
@@ -20742,6 +20757,9 @@ body.ns-panel-expanded .pitchin-icon-up-arrow {
 .tw-min-w-\[614px\] {
   min-width: 614px;
 }
+.tw-min-w-\[760px\] {
+  min-width: 760px;
+}
 .tw-min-w-\[820px\] {
   min-width: 820px;
 }
@@ -20790,6 +20808,9 @@ body.ns-panel-expanded .pitchin-icon-up-arrow {
 .tw-max-w-\[150px\] {
   max-width: 150px;
 }
+.tw-max-w-\[180px\] {
+  max-width: 180px;
+}
 .tw-max-w-\[200px\] {
   max-width: 200px;
 }
@@ -20837,6 +20858,9 @@ body.ns-panel-expanded .pitchin-icon-up-arrow {
 }
 .tw-max-w-\[420px\] {
   max-width: 420px;
+}
+.tw-max-w-\[440px\] {
+  max-width: 440px;
 }
 .tw-max-w-\[450px\] {
   max-width: 450px;
@@ -20898,8 +20922,14 @@ body.ns-panel-expanded .pitchin-icon-up-arrow {
 .tw-max-w-\[720px\] {
   max-width: 720px;
 }
+.tw-max-w-\[72ch\] {
+  max-width: 72ch;
+}
 .tw-max-w-\[75\%\] {
   max-width: 75%;
+}
+.tw-max-w-\[760px\] {
+  max-width: 760px;
 }
 .tw-max-w-\[800px\] {
   max-width: 800px;
@@ -20912,6 +20942,9 @@ body.ns-panel-expanded .pitchin-icon-up-arrow {
 }
 .tw-max-w-\[900px\] {
   max-width: 900px;
+}
+.tw-max-w-\[90vw\] {
+  max-width: 90vw;
 }
 .tw-max-w-\[920px\] {
   max-width: 920px;
@@ -21471,6 +21504,11 @@ body.ns-panel-expanded .pitchin-icon-up-arrow {
   margin-top: calc(1rem * calc(1 - var(--tw-space-y-reverse)));
   margin-bottom: calc(1rem * var(--tw-space-y-reverse));
 }
+.tw-space-y-5 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(1.25rem * var(--tw-space-y-reverse));
+}
 .tw-space-y-6 > :not([hidden]) ~ :not([hidden]) {
   --tw-space-y-reverse: 0;
   margin-top: calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));
@@ -21534,6 +21572,9 @@ body.ns-panel-expanded .pitchin-icon-up-arrow {
 }
 .tw-self-start {
   align-self: flex-start;
+}
+.tw-self-end {
+  align-self: flex-end;
 }
 .tw-self-center {
   align-self: center;
@@ -21665,6 +21706,10 @@ body.ns-panel-expanded .pitchin-icon-up-arrow {
   border-top-right-radius: 0.375rem;
   border-bottom-right-radius: 0.375rem;
 }
+.tw-rounded-t-lg {
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+}
 .tw-rounded-t-xl {
   border-top-left-radius: 0.75rem;
   border-top-right-radius: 0.75rem;
@@ -21674,6 +21719,9 @@ body.ns-panel-expanded .pitchin-icon-up-arrow {
 }
 .tw-rounded-tl-3xl {
   border-top-left-radius: 1.5rem;
+}
+.tw-rounded-tl-none {
+  border-top-left-radius: 0px;
 }
 .tw-rounded-tr {
   border-top-right-radius: 5px;
@@ -21746,6 +21794,9 @@ body.ns-panel-expanded .pitchin-icon-up-arrow {
 }
 .tw-border-t-0 {
   border-top-width: 0px;
+}
+.tw-border-t-2 {
+  border-top-width: 2px;
 }
 .tw-border-solid {
   border-style: solid;
@@ -26846,6 +26897,12 @@ body.ns-panel-expanded .pitchin-icon-up-arrow {
   .sm\:tw-max-w-\[420px\] {
     max-width: 420px;
   }
+  .sm\:tw-max-w-\[50\%\] {
+    max-width: 50%;
+  }
+  .sm\:tw-max-w-\[55\%\] {
+    max-width: 55%;
+  }
   .sm\:tw-max-w-\[70\%\] {
     max-width: 70%;
   }
@@ -26932,6 +26989,9 @@ body.ns-panel-expanded .pitchin-icon-up-arrow {
   }
   .sm\:tw-gap-y-12 {
     row-gap: 3rem;
+  }
+  .sm\:tw-self-end {
+    align-self: flex-end;
   }
   .sm\:tw-truncate {
     overflow: hidden;
@@ -27917,6 +27977,9 @@ body.ns-panel-expanded .pitchin-icon-up-arrow {
   .lg\:tw-grid-cols-\[minmax\(0\2c 1fr\)_320px\] {
     grid-template-columns: minmax(0,1fr) 320px;
   }
+  .lg\:tw-grid-cols-\[minmax\(0\2c 1fr\)_340px\] {
+    grid-template-columns: minmax(0,1fr) 340px;
+  }
   .lg\:tw-grid-cols-\[minmax\(0\2c 1fr\)_360px\] {
     grid-template-columns: minmax(0,1fr) 360px;
   }
@@ -28052,6 +28115,9 @@ body.ns-panel-expanded .pitchin-icon-up-arrow {
   }
   .lg\:tw-border-l-\[3px\] {
     border-left-width: 3px;
+  }
+  .lg\:tw-border-r {
+    border-right-width: 1px;
   }
   .lg\:tw-border-t {
     border-top-width: 1px;
