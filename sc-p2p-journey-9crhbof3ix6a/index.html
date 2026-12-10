@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pitchIN P2P · Issuer and investor journeys</title>
+<style>
+:root { --ink:#1a1a1a; --ink2:#4d4f4e; --ink3:#7a7c7b; --line:#dfe1e0; --bg:#eef0ef; --panel:#ffffff; --green:#0b6b3a; --green-soft:#e7f1ec; }
+* { box-sizing: border-box; }
+html { font-size: clamp(14px, 0.55vw + 7px, 18px); }
+html, body { margin: 0; height: 100%; }
+body { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink); background: var(--bg); overflow: hidden; -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; }
+.hidden { display: none !important; }
+
+/* Contents */
+#contents { height: 100%; overflow-y: auto; }
+.c-wrap { max-width: 70rem; margin: 0 auto; padding: 2.6rem 2rem 2rem; }
+.c-brand { font-size: .82rem; font-weight: 600; color: var(--green); letter-spacing: .02em; margin-bottom: .6rem; }
+.c-wrap h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .6rem; font-weight: 700; letter-spacing: -.01em; }
+.c-lead { font-size: 1.05rem; line-height: 1.5; color: var(--ink2); margin: 0 0 1.8rem; max-width: 52rem; }
+.c-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.c-col { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1rem .7rem; }
+.c-col h2 { font-size: .95rem; margin: 0 0 .5rem; padding-bottom: .55rem; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; }
+.c-col h2 span { color: var(--ink3); font-weight: 500; }
+.c-col ol { list-style: none; margin: 0; padding: 0; }
+.c-col li button { display: grid; grid-template-columns: 1.8rem 1fr; width: 100%; text-align: left; background: none; border: 0; padding: .3rem .35rem;
+  border-radius: 5px; cursor: pointer; font-size: .9rem; line-height: 1.35; }
+.c-col li button:hover, .c-col li button:focus-visible { background: var(--green-soft); outline: none; }
+.c-col li b { color: var(--green); font-weight: 600; }
+.c-col li.extra { border-top: 1px dashed var(--line); margin-top: .35rem; padding-top: .3rem; }
+.c-actions { margin-top: 1.6rem; display: flex; align-items: center; gap: 1.2rem; }
+.c-foot { margin-top: 1.6rem; font-size: .78rem; color: var(--ink3); }
+.btn { border: 1px solid #c9ccca; background: #fff; border-radius: 6px; padding: .55rem 1.05rem; font-size: .9rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.btn:hover { border-color: #9da19f; }
+.btn:disabled { opacity: .35; cursor: default; }
+.btn.primary { background: var(--green); border-color: var(--green); color: #fff; }
+.btn.primary:hover { background: #095a31; }
+.btn.big { padding: .75rem 1.6rem; font-size: 1rem; }
+.hint { font-size: .8rem; color: var(--ink3); }
+
+/* Step view */
+#view { height: 100%; display: grid; grid-template-rows: 1fr auto; }
+.stage { position: relative; min-height: 0; padding: .7rem .9rem .6rem; display: grid; grid-template-rows: auto 1fr; }
+.toggle { display: flex; justify-content: center; margin: 0 0 .5rem; }
+.toggle:empty { display: none; }
+.toggle div { display: inline-flex; gap: 2px; padding: 3px; background: #fff; border: 1px solid #cfd2d0; border-radius: 8px; }
+.toggle button { border: 0; background: none; border-radius: 6px; padding: .38rem .95rem; font-size: .84rem; font-weight: 600; color: var(--ink2); cursor: pointer; }
+.toggle button:hover { background: #f1f3f2; }
+.toggle button.on { background: var(--green); color: #fff; }
+.frame { position: relative; min-height: 0; height: 100%; display: grid; grid-template-rows: auto 1fr; background: #fff; border: 1px solid #cfd2d0; border-radius: 9px; overflow: hidden; }
+.chrome { height: 2.3rem; display: flex; align-items: center; gap: .9rem; padding: 0 .9rem; background: #f5f6f5; border-bottom: 1px solid var(--line); }
+.dots { display: flex; gap: .4rem; flex: 0 0 auto; }
+.dots i { width: .68rem; height: .68rem; border-radius: 50%; background: #d3d6d4; display: block; }
+.url { flex: 1; display: flex; justify-content: center; min-width: 0; }
+.url span { display: inline-flex; align-items: center; gap: .45rem; max-width: 46rem; width: 100%; justify-content: center; background: #fff; border: 1px solid var(--line);
+  border-radius: 999px; padding: .22rem 1rem; font-size: .8rem; color: var(--ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.url svg { flex: 0 0 auto; width: .72rem; height: .72rem; }
+.chrome .spacer { width: 3.2rem; flex: 0 0 auto; }
+.screen { overflow-y: auto; overflow-x: hidden; min-height: 0; outline: none; background: #fff; overscroll-behavior: contain; }
+.screen img.shot { display: block; width: 100%; height: auto; }
+.shotwrap { position: relative; }
+.hot { position: absolute; display: block; border-radius: 5px; cursor: pointer; background: transparent; border: 0; padding: 0; }
+.hot:hover, .hot:focus-visible { outline: 2px solid rgba(11,107,57,.55); outline-offset: 0; background: rgba(11,107,57,.05); }
+.flash .hot { outline: 2px solid rgba(11,107,57,.9); background: rgba(11,107,57,.13); animation: hotpulse .55s ease-in-out 3 alternate; }
+@keyframes hotpulse { from { background: rgba(11,107,57,.05); } to { background: rgba(11,107,57,.22); } }
+.chrome { position: relative; }
+.backchip { position: absolute; top: 50%; transform: translateY(-50%); left: 4.6rem; z-index: 3; max-width: calc(50% - 25rem); min-width: 9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  background: var(--green); border: 0; border-radius: 999px; padding: .26rem .85rem; font-size: .78rem; font-weight: 600; color: #fff; cursor: pointer; }
+.backchip:hover { background: #095a31; }
+
+.screen.doc { background: #5d6163; padding: 1.6rem 0 2.4rem; }
+.doc-label { width: min(56rem, 92%); margin: 1.2rem auto .55rem; color: #eef0ef; font-size: .82rem; font-weight: 600; letter-spacing: .01em; }
+.doc-label:first-child { margin-top: 0; }
+.doc-page { display: block; width: min(56rem, 92%); height: auto; margin: 0 auto 1rem; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.35); }
+.labels-page { max-width: 78rem; margin: 0 auto; padding: 2.6rem 2.4rem 3rem; }
+.labels-page h2 { font-size: 1.5rem; margin: 0 0 .5rem; }
+.labels-page .lead { color: var(--ink2); font-size: 1.02rem; line-height: 1.5; margin: 0 0 1.4rem; }
+.labels-page img { display: block; width: 100%; height: auto; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.labels-notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; margin-top: 1.6rem; }
+.labels-notes h3 { font-size: .98rem; margin: 0 0 .35rem; }
+.labels-notes p { font-size: .9rem; line-height: 1.5; color: var(--ink2); margin: 0; }
+
+/* Notes panel */
+.info { position: absolute; top: 3.6rem; z-index: 4; right: 1.9rem; width: min(24rem, 40%); max-height: calc(100% - 4.8rem); overflow-y: auto;
+  background: #fff; border: 1px solid #cfd2d0; border-radius: 8px; padding: 1rem 1.1rem; box-shadow: 0 4px 14px rgba(0,0,0,.08); font-size: .88rem; line-height: 1.5; }
+.info .k { font-size: .75rem; font-weight: 600; color: var(--green); margin-bottom: .2rem; }
+.info h3 { font-size: 1rem; margin: 0 0 .6rem; line-height: 1.3; }
+.info p { margin: 0 0 .6rem; color: var(--ink2); }
+.info p b { color: var(--ink); }
+.info .meta { border-top: 1px solid var(--line); padding-top: .55rem; margin-top: .7rem; font-size: .78rem; color: var(--ink3); }
+
+/* Bottom bar */
+.bar { position: relative; background: #fff; border-top: 1px solid var(--line); display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1.2rem; padding: .65rem 1.1rem .6rem; }
+.progress { position: absolute; left: 0; right: 0; top: -1px; height: 3px; display: flex; gap: 3px; }
+.progress div { flex: 1; background: #e3e5e4; position: relative; overflow: hidden; }
+.progress div i { position: absolute; inset: 0 auto 0 0; background: var(--green); display: block; }
+.mid { min-width: 0; text-align: center; }
+.mid .t { font-size: 1rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mid .t .kk { color: var(--green); }
+.mid .t .dash { color: var(--ink3); font-weight: 400; margin: 0 .35rem; }
+.mid .s { margin-top: .2rem; font-size: .76rem; color: var(--ink3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mid .s .sep { margin: 0 .5rem; }
+.right { display: flex; align-items: center; gap: .7rem; }
+.link { background: none; border: 0; padding: .3rem .2rem; font-size: .84rem; color: var(--ink2); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #b9bcba; }
+.link:hover { color: var(--green); }
+.ibtn { width: 1.9rem; height: 1.9rem; border-radius: 50%; border: 1px solid #c9ccca; background: #fff; font-weight: 700; font-size: .85rem; cursor: pointer; font-family: Georgia, serif; font-style: italic; }
+.ibtn.on { background: var(--green); border-color: var(--green); color: #fff; }
+.hothint { display: inline-flex; align-items: center; gap: .45rem; font-size: .8rem; color: var(--ink2); background: none; border: 0; cursor: pointer; padding: .3rem .2rem; white-space: nowrap; }
+.hothint:hover { color: var(--green); }
+.hothint i { width: .62rem; height: .62rem; border-radius: 3px; border: 2px solid rgba(11,107,57,.7); background: rgba(11,107,57,.12); display: block; }
+.hothint kbd { font: inherit; font-size: .72rem; font-weight: 600; border: 1px solid #c9ccca; border-bottom-width: 2px; border-radius: 4px; padding: 0 .3rem; color: var(--ink2); background: #fff; }
+
+@media (max-height: 760px) {
+  .stage { padding: .45rem .6rem .4rem; }
+  .bar { padding: .5rem .9rem .45rem; }
+  .c-wrap { padding-top: 1.6rem; }
+  .c-wrap h1 { font-size: 1.7rem; }
+  .c-lead { margin-bottom: 1.1rem; }
+  .c-col li button { padding: .2rem .35rem; }
+}
+@media (max-width: 900px) { .c-cols { grid-template-columns: 1fr; } .labels-notes { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div id="contents" class="hidden"></div>
+<div id="view" class="hidden">
+  <div class="stage">
+    <div class="toggle" id="toggle"></div>
+    <div class="frame">
+      <div class="chrome">
+        <div class="dots"><i></i><i></i><i></i></div>
+        <button class="backchip hidden" id="backchip"></button>
+        <div class="url"><span><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="5.2" width="8" height="6" rx="1.2" fill="#8a8d8b"/><path d="M3.9 5.4V3.9a2.1 2.1 0 0 1 4.2 0v1.5" fill="none" stroke="#8a8d8b" stroke-width="1.3"/></svg><em id="url" style="font-style:normal"></em></span></div>
+        <div class="spacer"></div>
+      </div>
+      <div id="screen" class="screen" tabindex="-1"></div>
+    </div>
+    <div id="info" class="info hidden"></div>
+  </div>
+  <div class="bar">
+    <div class="progress" id="progress"></div>
+    <button class="btn" id="back">&larr; Back</button>
+    <div class="mid"><div class="t" id="title"></div><div class="s" id="sub"></div></div>
+    <div class="right">
+      <button class="hothint hidden" id="hothint" title="Show the clickable areas (H)"><i></i>Click the highlighted areas <kbd>H</kbd></button>
+      <button class="link" id="toc">Contents</button>
+      <button class="ibtn" id="ibtn" title="Notes for this step (i)" aria-label="Notes for this step">i</button>
+      <button class="btn primary" id="next">Next &rarr;</button>
+    </div>
+  </div>
+</div>
+<script>
+const DATA = {"steps":[{"id":"issuer-1","lane":"Issuer","pos":1,"kicker":"Issuer · 1 of 12","title":"It starts on our website: Raise now","refs":"1.1","text":["The issuer clicks <b>Raise now<\/b> on pitchin.my/raise, verifies its work email with a one-time code, and lands on the application form.","This is the same entry point ECF issuers use today."],"foot":"Live site, pitchin.my, 11 Dec 2026.","url":"pitchin.my/raise","kind":"screen","img":"iss-00-raise","prescroll":0,"label":"","short":"","views":{}},{"id":"issuer-2","lane":"Issuer","pos":2,"kicker":"Issuer · 2 of 12","title":"The issuer fills in our live application form","refs":"1.1, App K","text":["The form ECF issuers fill in today: basic information, company basics, the business, financials and fundraising intent.","<b>Choosing Debt opens a sub-form<\/b> with the debt questions, using the sub-form feature already live in this form."],"foot":"Live form today. The Debt option and its sub-form are the P2P addition.","url":"pitchin.my/raise/pre-registration","kind":"screen","img":"iss-apply-form","prescroll":0,"label":"","short":"","views":{}},{"id":"issuer-3","lane":"Issuer","pos":3,"kicker":"Issuer · 3 of 12","title":"The issuer proposes its offer terms","refs":"1.1, 1.2, App C, App F","text":["<b>Type of financing, amount, tenure, repayment, purpose and the security it can offer.<\/b> These are the issuer's proposal, not the final terms.","The analyst assesses them and recommends to the Lead Analyst, who approves up to RM 50,000 (grades A1 to B2). Above that, the COO/CEO approves up to RM 250,000 and the Investment Committee anything larger. The issuer accepts the approved terms later, as a separate step."],"foot":"Design, built on the live form's sub-form feature.","url":"pitchin.my/raise/pre-registration","kind":"screen","img":"iss-apply-form","prescroll":0.585,"label":"","short":"","views":{}},{"id":"issuer-4","lane":"Issuer","pos":4,"kicker":"Issuer · 4 of 12","title":"One application: answers and documents, then the assessment","refs":"1.1, 1.2","text":["The issuer uploads the documents the rulebook asks for <b>as part of the application:<\/b> bank statements, accounts, directors' details and the consents.","<b>The analyst then assesses the whole file:<\/b> creditworthiness, the business, money-laundering risk, fit and proper. Each item is accepted or returned with a reason, and the analyst may ask for more."],"foot":"Prototype of the issuer and admin portals.","url":"pitchin.my/onboarding/FA-2026-00218","kind":"screen","img":"portal-issuer-checklist","prescroll":0,"label":"Issuer: upload documents","short":"the checklist","views":{"analyst":{"kind":"screen","label":"Analyst: assess the application","img":"portal-ops-review-application-form","url":"admin.pitchin.my/applications/FA-2026-00218"},"item":{"kind":"screen","label":"Company constitution","img":"portal-issuer-document-item-page","parent":"main","url":"pitchin.my/onboarding/FA-2026-00218/items/company-constitution","hot":[{"r":[18.958,8.589,8.681,3.272],"a":{"view":"main"},"tip":"Back to the checklist"}]}},"toggle":["main","analyst"],"hot":[{"r":[20.833,31.19,57.361,3.622],"a":{"view":"item"},"tip":"Open: Company constitution"}]},{"id":"issuer-5","lane":"Issuer","pos":5,"kicker":"Issuer · 5 of 12","title":"The analyst drafts the disclosure document","refs":"1.2, 1.4, 5.1, App F, App L","text":["The draft follows the investor template (Appendix L) and carries everything the rulebook asks of a recommendation. <b>Short internal notes add only the credit assessment: the score by layer, the maximum eligible amount and how each risk is mitigated.<\/b>","Together they form the credit memorandum. At RM 500,000 the Investment Committee decides; the decision is recorded online in the admin system."],"foot":"Draft for the example. The notes are in Appendix A10.","url":"admin.pitchin.my/applications/FA-2026-00218/credit-file","kind":"doc","docs":[{"label":"Draft disclosure document · for the Investment Committee","pages":["disclosure-draft-p1","disclosure-draft-p2","disclosure-draft-p3"]},{"label":"Notes for the Investment Committee · internal","pages":["committee-notes-p1"]}],"label":"","short":"","views":{}},{"id":"issuer-6","lane":"Issuer","pos":6,"kicker":"Issuer · 6 of 12","title":"The approved terms are recorded","refs":"1.2, App D, App F","text":["The committee approved B2 at 12.0% a year, inside the B2 band of 11.5 to 13.5%, on 20 January 2027.","<b>The analyst records the approved terms<\/b> against the application and sends them to the issuer to accept."],"foot":"Prototype of the admin portal.","url":"admin.pitchin.my/applications/FA-2026-00218","kind":"screen","img":"portal-ops-review-create-funding-round","prescroll":0,"label":"","short":"","views":{}},{"id":"issuer-7","lane":"Issuer","pos":7,"kicker":"Issuer · 7 of 12","title":"The issuer accepts the approved terms","refs":"1.2, 1.3","text":["The issuer sees the terms the committee approved, which can differ from what it proposed.","<b>Nothing is final until the issuer accepts.<\/b> If it declines, the application stops here."],"foot":"Prototype of the issuer portal.","url":"pitchin.my/onboarding/FA-2026-00218/offer-terms","kind":"screen","img":"portal-issuer-offer-to-confirm","prescroll":0,"label":"","short":"","views":{}},{"id":"issuer-8","lane":"Issuer","pos":8,"kicker":"Issuer · 8 of 12","title":"The issuer signs the Master Issuer Agreement","refs":"1.3","text":["To be admitted, the issuer signs the Master Issuer Agreement, gives a board resolution and a bank account in its own name, and pays the fee.","<b>Only a director or authorised signatory can sign.<\/b>"],"foot":"Prototype of the issuer portal.","url":"pitchin.my/onboarding/FA-2026-00218/agreement","kind":"screen","img":"portal-phase-2-issuer-agreement-ready-to-sign","prescroll":0,"label":"","short":"","views":{}},{"id":"issuer-9","lane":"Issuer","pos":9,"kicker":"Issuer · 9 of 12","title":"The approved draft is issued to investors","refs":"1.4, 1.6, App L","text":["After approval the issuer reviews and confirms the same document. <b>It is issued as the Note Supplement to the Master Issuer Agreement<\/b> and linked from the campaign page.","The committee's notes stay internal. Every page of both is in the appendix."],"foot":"Template from Appendix L, filled in for the example.","url":"pitchin.my/debt/terra-agritech/disclosure.pdf","kind":"doc","docs":[{"label":"Disclosure document · issued to investors","pages":["disclosure-p1","disclosure-p2","disclosure-p3"]}],"label":"","short":"","views":{}},{"id":"issuer-10","lane":"Issuer","pos":10,"kicker":"Issuer · 10 of 12","title":"No campaign page to write: we set it up","refs":"1.4, 2.2","text":["The debt campaign page is a one-pager built from the approved terms and the credit data pitchIN enters at set-up, <b>with the disclosure document, financials, risk scoring and Q&amp;A.<\/b> The issuer checks it before launch.","We also agree the marketing plan with the issuer and review its marketing materials."],"foot":"Design, built from our debt campaign designs.","url":"pitchin.my/debt/terra-agritech","kind":"screen","img":"inv-02-campaign","prescroll":0,"label":"campaign page","short":"the campaign page","views":{"schedule":{"kind":"screen","label":"Repayment schedule tab","short":"the repayment schedule","img":"inv-02-campaign-schedule","url":"pitchin.my/debt/terra-agritech#repayment-schedule","hot":[{"r":[67.569,20.006,24.306,0.835],"a":{"view":"disclosure"},"tip":"Open: Disclosure document"},{"r":[7.778,90.929,12.292,0.863],"a":{"view":"questions"},"tip":"Open: Questions"},{"r":[52.5,90.929,11.458,0.863],"a":{"view":"updates"},"tip":"Open: Updates"},{"r":[67.569,23.011,24.306,1.836],"a":{"scroll":31.72},"tip":"Scroll down to About The Deal"},{"r":[5.833,43.294,11.111,1.864],"a":{"view":"main","keep":true},"tip":"Back to the campaign page"}]},"disclosure":{"kind":"doc","label":"Disclosure document","docs":[{"label":"Disclosure document · issued to investors","pages":["disclosure-p1","disclosure-p2","disclosure-p3"]}],"url":"pitchin.my/debt/terra-agritech/disclosure.pdf"},"questions":{"kind":"screen","label":"Questions","img":"inv-04-qa","url":"pitchin.my/debt/terra-agritech/questions","hot":[{"r":[5.833,5.933,2.431,1.585],"a":{"view":"main"},"tip":"Back to the campaign page"}]},"updates":{"kind":"screen","label":"Updates","img":"inv-02-updates","url":"pitchin.my/debt/terra-agritech/updates","hot":[{"r":[5.833,10.282,2.431,2.746],"a":{"view":"main"},"tip":"Back to the campaign page"}]}},"hot":[{"r":[67.569,20.756,24.306,0.866],"a":{"view":"disclosure"},"tip":"Open: Disclosure document"},{"r":[7.778,90.589,12.292,0.895],"a":{"view":"questions"},"tip":"Open: Questions"},{"r":[52.5,90.589,11.458,0.895],"a":{"view":"updates"},"tip":"Open: Updates"},{"r":[67.569,23.874,24.306,1.905],"a":{"scroll":32.91},"tip":"Scroll down to About The Deal"},{"r":[16.389,44.919,19.236,1.934],"a":{"view":"schedule","keep":true},"tip":"Open: Repayment schedule tab"}]},{"id":"issuer-11","lane":"Issuer","pos":11,"kicker":"Issuer · 11 of 12","title":"Funds are released after the campaign closes","refs":"1.6, 3.3, App K","text":["The campaign succeeds at 80% or more of the target, with every condition met. <b>Funds are released once the issuer signs the final Note Supplement.<\/b>","The trustee pays the issuer's own bank account, net of the 4.0% success fee. Repayments start the next month."],"foot":"Design, following our live ECF issuer screens.","url":"pitchin.my/raise/FA-2026-00218","kind":"screen","img":"iss-03-funded","prescroll":0,"label":"","short":"","views":{}},{"id":"issuer-12","lane":"Issuer","pos":12,"kicker":"Issuer · 12 of 12","title":"The issuer repays by direct debit each month","refs":"1.7, 4.9, 4.10, App K","text":["An FPX Direct Debit e-mandate collects each instalment from the company's account. The issuer sees the schedule, the late charges and its reporting duties.","<b>Issuers who tell us early about a problem<\/b> get more restructuring options."],"foot":"Design, following our live ECF issuer screens.","url":"pitchin.my/raise/notes/P2P-N-2026-00042","kind":"screen","img":"iss-repayments","prescroll":0,"label":"","short":"","views":{}},{"id":"investor-1","lane":"Investor","pos":1,"kicker":"Investor · 1 of 10","title":"Debt sits next to Equity on the Invest page","refs":"2.1, 2.2","text":["Investors filter by asset class. <b>A debt card shows the rate, tenure and grade up front,<\/b> with the amount raised and the days left.","Only registered, KYC-verified investors can invest."],"foot":"Design, built from our debt campaign designs and live ECF screens.","url":"pitchin.my/invest","kind":"screen","img":"inv-01-browse","prescroll":0,"label":"","short":"","views":{},"hot":[{"r":[1.181,57.943,30.972,36.037],"a":{"step":"investor-2"},"tip":"Go to Investor step 2: The campaign page: note terms and grade first"}]},{"id":"investor-2","lane":"Investor","pos":2,"kicker":"Investor · 2 of 10","title":"The campaign page: note terms and grade first","refs":"1.4, 2.2, App L","text":["The same campaign page as ECF, with a debt layout. <b>The top card shows the amount raised, the grade and the days left;<\/b> the note terms sit beside the story.","The disclosure document opens from the page."],"foot":"Design, built from our debt campaign designs and live ECF screens.","url":"pitchin.my/debt/terra-agritech","kind":"screen","img":"inv-02-campaign","prescroll":0,"label":"campaign page","short":"the campaign page","views":{"schedule":{"kind":"screen","label":"Repayment schedule tab","short":"the repayment schedule","img":"inv-02-campaign-schedule","url":"pitchin.my/debt/terra-agritech#repayment-schedule","hot":[{"r":[67.569,20.006,24.306,0.835],"a":{"view":"disclosure"},"tip":"Open: Disclosure document"},{"r":[7.778,90.929,12.292,0.863],"a":{"view":"questions"},"tip":"Open: Questions"},{"r":[52.5,90.929,11.458,0.863],"a":{"view":"updates"},"tip":"Open: Updates"},{"r":[67.569,23.011,24.306,1.836],"a":{"scroll":31.72},"tip":"Scroll down to About The Deal"},{"r":[5.833,43.294,11.111,1.864],"a":{"view":"main","keep":true},"tip":"Back to the campaign page"},{"r":[67.569,21.146,24.306,1.836],"a":{"step":"investor-5"},"tip":"Go to Investor step 5: Investing: choose an amount"}]},"disclosure":{"kind":"doc","label":"Disclosure document","docs":[{"label":"Disclosure document · issued to investors","pages":["disclosure-p1","disclosure-p2","disclosure-p3"]}],"url":"pitchin.my/debt/terra-agritech/disclosure.pdf"},"questions":{"kind":"screen","label":"Questions","img":"inv-04-qa","url":"pitchin.my/debt/terra-agritech/questions","hot":[{"r":[5.833,5.933,2.431,1.585],"a":{"view":"main"},"tip":"Back to the campaign page"},{"r":[87.222,5.607,6.944,2.275],"a":{"step":"investor-5"},"tip":"Go to Investor step 5: Investing: choose an amount"}]},"updates":{"kind":"screen","label":"Updates","img":"inv-02-updates","url":"pitchin.my/debt/terra-agritech/updates","hot":[{"r":[5.833,10.282,2.431,2.746],"a":{"view":"main"},"tip":"Back to the campaign page"},{"r":[87.222,9.718,6.944,3.944],"a":{"step":"investor-5"},"tip":"Go to Investor step 5: Investing: choose an amount"}]}},"hot":[{"r":[67.569,20.756,24.306,0.866],"a":{"view":"disclosure"},"tip":"Open: Disclosure document"},{"r":[7.778,90.589,12.292,0.895],"a":{"view":"questions"},"tip":"Open: Questions"},{"r":[52.5,90.589,11.458,0.895],"a":{"view":"updates"},"tip":"Open: Updates"},{"r":[67.569,23.874,24.306,1.905],"a":{"scroll":32.91},"tip":"Scroll down to About The Deal"},{"r":[16.389,44.919,19.236,1.934],"a":{"view":"schedule","keep":true},"tip":"Open: Repayment schedule tab"},{"r":[67.569,21.94,24.306,1.905],"a":{"step":"investor-5"},"tip":"Go to Investor step 5: Investing: choose an amount"}]},{"id":"investor-3","lane":"Investor","pos":3,"kicker":"Investor · 3 of 10","title":"Every disclosure is on the page, with the investor's own schedule","refs":"1.4, 2.2, App K, App L","text":["<b>Issuer profile,<\/b> financials, the risk rating and how it is set, security, key risks, and what happens if a repayment is missed.","The Repayment schedule tab shows <b>each monthly instalment for the amount typed, split into principal and interest,<\/b> with the 15% investor management fee on interest."],"foot":"Design, built from our debt campaign designs and live ECF screens.","url":"pitchin.my/debt/terra-agritech","kind":"screen","img":"inv-02-campaign","prescroll":0.32,"label":"campaign page","short":"the campaign page","views":{"schedule":{"kind":"screen","label":"Repayment schedule tab","short":"the repayment schedule","img":"inv-02-campaign-schedule","url":"pitchin.my/debt/terra-agritech#repayment-schedule","hot":[{"r":[67.569,20.006,24.306,0.835],"a":{"view":"disclosure"},"tip":"Open: Disclosure document"},{"r":[7.778,90.929,12.292,0.863],"a":{"view":"questions"},"tip":"Open: Questions"},{"r":[52.5,90.929,11.458,0.863],"a":{"view":"updates"},"tip":"Open: Updates"},{"r":[67.569,23.011,24.306,1.836],"a":{"scroll":31.72},"tip":"Scroll down to About The Deal"},{"r":[5.833,43.294,11.111,1.864],"a":{"view":"main","keep":true},"tip":"Back to the campaign page"},{"r":[67.569,21.146,24.306,1.836],"a":{"step":"investor-5"},"tip":"Go to Investor step 5: Investing: choose an amount"}]},"disclosure":{"kind":"doc","label":"Disclosure document","docs":[{"label":"Disclosure document · issued to investors","pages":["disclosure-p1","disclosure-p2","disclosure-p3"]}],"url":"pitchin.my/debt/terra-agritech/disclosure.pdf"},"questions":{"kind":"screen","label":"Questions","img":"inv-04-qa","url":"pitchin.my/debt/terra-agritech/questions","hot":[{"r":[5.833,5.933,2.431,1.585],"a":{"view":"main"},"tip":"Back to the campaign page"},{"r":[87.222,5.607,6.944,2.275],"a":{"step":"investor-5"},"tip":"Go to Investor step 5: Investing: choose an amount"}]},"updates":{"kind":"screen","label":"Updates","img":"inv-02-updates","url":"pitchin.my/debt/terra-agritech/updates","hot":[{"r":[5.833,10.282,2.431,2.746],"a":{"view":"main"},"tip":"Back to the campaign page"},{"r":[87.222,9.718,6.944,3.944],"a":{"step":"investor-5"},"tip":"Go to Investor step 5: Investing: choose an amount"}]}},"hot":[{"r":[67.569,20.756,24.306,0.866],"a":{"view":"disclosure"},"tip":"Open: Disclosure document"},{"r":[7.778,90.589,12.292,0.895],"a":{"view":"questions"},"tip":"Open: Questions"},{"r":[52.5,90.589,11.458,0.895],"a":{"view":"updates"},"tip":"Open: Updates"},{"r":[67.569,23.874,24.306,1.905],"a":{"scroll":32.91},"tip":"Scroll down to About The Deal"},{"r":[16.389,44.919,19.236,1.934],"a":{"view":"schedule","keep":true},"tip":"Open: Repayment schedule tab"},{"r":[67.569,21.94,24.306,1.905],"a":{"step":"investor-5"},"tip":"Go to Investor step 5: Investing: choose an amount"}]},{"id":"investor-4","lane":"Investor","pos":4,"kicker":"Investor · 4 of 10","title":"Investors ask the issuer questions in the open","refs":"1.4","text":["Every question and answer can be read by anyone viewing the note. <b>The issuer's team answers under its own name.<\/b>","Questions waiting for an answer are shown as waiting."],"foot":"Design, built from our debt campaign designs and live ECF screens.","url":"pitchin.my/debt/terra-agritech/questions","kind":"screen","img":"inv-04-qa","prescroll":0,"label":"","short":"","views":{},"hot":[{"r":[5.833,5.933,2.431,1.585],"a":{"step":"investor-2"},"tip":"Go to Investor step 2: The campaign page: note terms and grade first"},{"r":[87.222,5.607,6.944,2.275],"a":{"step":"investor-5"},"tip":"Go to Investor step 5: Investing: choose an amount"}]},{"id":"investor-5","lane":"Investor","pos":5,"kicker":"Investor · 5 of 10","title":"Investing: choose an amount","refs":"2.3","text":["<b>The platform checks the amount against the limit<\/b> for the investor's self-declared category before payment.","The note terms stay in view on the right."],"foot":"Design, mirroring the live ECF invest flow.","url":"pitchin.my/debt/terra-agritech/invest","kind":"screen","img":"inv-05-amount","prescroll":0,"label":"","short":"","views":{}},{"id":"investor-6","lane":"Investor","pos":6,"kicker":"Investor · 6 of 10","title":"Three confirmations, then payment from the pitchIN Wallet","refs":"2.3, 2.4, 3.2","text":["The investor confirms <b>the risks, including no Capital Market Compensation Fund cover,<\/b> their investor category, and that they have read the disclosure; then accepts the note terms.","The money moves from the wallet to the campaign trust account, <b>held by the trustee until the campaign closes.<\/b> They can cancel for a refund while the campaign is live."],"foot":"Design, mirroring the live ECF declarations step.","url":"pitchin.my/debt/terra-agritech/invest","kind":"screen","img":"inv-06-declaration","prescroll":0,"label":"confirmations","short":"the confirmations","views":{"payment":{"kind":"screen","label":"Payment","img":"inv-07-payment","url":"pitchin.my/debt/terra-agritech/invest/pay","hot":[{"r":[7.917,79.221,51.389,6.993],"a":{"step":"investor-7"},"tip":"Go to Investor step 7: What the investor is told next"}]}},"hot":[{"r":[13.472,91.15,45.833,5.841],"a":{"view":"payment"},"tip":"Open: Payment"}]},{"id":"investor-7","lane":"Investor","pos":7,"kicker":"Investor · 7 of 10","title":"What the investor is told next","refs":"1.6, 2.3, 2.4","text":["<b>If the campaign reaches RM 400,000 by 3 March,<\/b> all conditions are met and the issuer signs the final Note Supplement, the note is issued to the portfolio.","If it does not, the full amount goes back to the wallet."],"foot":"Design, mirroring the live ECF confirmation.","url":"pitchin.my/debt/terra-agritech/invest/done","kind":"screen","img":"inv-08-confirmed","prescroll":0,"label":"","short":"","views":{},"hot":[{"r":[50.208,85.121,26.597,6.68],"a":{"step":"investor-8"},"tip":"Go to Investor step 8: Debt sits in the existing Portfolio and Investments pages"}]},{"id":"investor-8","lane":"Investor","pos":8,"kicker":"Investor · 8 of 10","title":"Debt sits in the existing Portfolio and Investments pages","refs":"2.5","text":["<b>No separate debt section.<\/b> Portfolio shows everything the investor holds; Investments lists every investment, equity and debt.","Each note shows the outstanding principal, interest received, next instalment and status, with the platform's cumulative default rate."],"foot":"Design, built on our live ECF portfolio screens and the debt designs.","url":"pitchin.my/portfolio","kind":"screen","img":"inv-09-portfolio","prescroll":0,"label":"Portfolio","short":"Portfolio","views":{"investments":{"kind":"screen","label":"Investments","img":"inv-09b-investments","url":"pitchin.my/investments","hot":[{"r":[8.264,19.862,14.444,4.133],"a":{"view":"main"},"tip":"Back to Portfolio"},{"r":[25.069,45.58,66.528,9.644],"a":{"step":"investor-9"},"tip":"Go to Investor step 9: Each repayment is credited to the wallet"}]}},"hot":[{"r":[8.264,17.797,14.444,3.051],"a":{"view":"investments"},"tip":"Open: Investments"},{"r":[25.069,51.695,66.667,7.034],"a":{"step":"investor-9"},"tip":"Go to Investor step 9: Each repayment is credited to the wallet"}]},{"id":"investor-9","lane":"Investor","pos":9,"kicker":"Investor · 9 of 10","title":"Each repayment is credited to the wallet","refs":"2.5, 3.4, App K","text":["<b>Month 1: RM 116.07 principal plus RM 50.00 interest, less the RM 7.50 fee, gives RM 158.57<\/b> in the investor's wallet on 15 April 2027.","Further down the page the investor can download the signed note and the disclosure document."],"foot":"Design, built on our live ECF portfolio screens and the debt designs.","url":"pitchin.my/portfolio/P2P-N-2026-00042","kind":"screen","img":"inv-10-repayment","prescroll":0,"label":"","short":"","views":{},"hot":[{"r":[14.583,9.858,4.444,2.315],"a":{"step":"investor-8"},"tip":"Go to Investor step 8: Debt sits in the existing Portfolio and Investments pages"}]},{"id":"investor-10","lane":"Investor","pos":10,"kicker":"Investor · 10 of 10","title":"When a repayment is late, the investor sees it at once","refs":"4.2, 4.14, App B","text":["<b>Instalment 7 is 12 days overdue.<\/b> The note shows Payment overdue, and the investor sees a status notice on the note and in their account.","It explains what happens next: <b>at 90 days the note is in default<\/b>, recovery starts, and the default notice also goes by email."],"foot":"Design, built on our live ECF portfolio screens and the debt designs.","url":"pitchin.my/portfolio/P2P-N-2026-00042","kind":"screen","img":"inv-11-late","prescroll":0,"label":"","short":"","views":{},"hot":[{"r":[14.583,9.531,4.444,2.238],"a":{"step":"investor-8"},"tip":"Go to Investor step 8: Debt sits in the existing Portfolio and Investments pages"}]},{"id":"labels","lane":"Investor","pos":11,"kicker":"Investor · status labels","title":"Seven labels, one for each rulebook status","refs":"2.5, 4.5, 4.14","text":["The same label shows on the note, in the portfolio and in every notice, and maps to a rulebook status.","<b>Monitoring runs behind it.<\/b> The early warning tiers, the day-by-day late payment steps and the restructuring rules set out earlier decide which label a note carries.","<b>Investors are told when it changes.<\/b> Moving into or out of Late or Default triggers a notice. Notes in default get updates until the case is resolved.","<b>Written off is not forgiven.<\/b> The debt still stands after a write-off. Anything recovered later goes to investors, after recovery costs."],"foot":"Design.","url":"pitchin.my/portfolio","kind":"labels","img":"inv-12-status-set","lead":"The same label shows on the note, in the portfolio and in every notice, and maps to a rulebook status.","notes":[{"h":"Monitoring runs behind it","p":"The early warning tiers, the day-by-day late payment steps and the restructuring rules set out earlier decide which label a note carries."},{"h":"Investors are told when it changes","p":"Moving into or out of Late or Default triggers a notice. Notes in default get updates until the case is resolved."},{"h":"Written off is not forgiven","p":"The debt still stands after a write-off. Anything recovered later goes to investors, after recovery costs."}],"label":"","views":{}}],"img":{"iss-00-raise":{"src":"assets/iss-00-raise.jpg","w":2000,"h":1250},"iss-apply-form":{"src":"assets/iss-apply-form.jpg","w":2000,"h":7178},"portal-issuer-checklist":{"src":"assets/portal-issuer-checklist.jpg","w":2000,"h":1879},"portal-ops-review-application-form":{"src":"assets/portal-ops-review-application-form.jpg","w":2000,"h":1442},"portal-issuer-document-item-page":{"src":"assets/portal-issuer-document-item-page.jpg","w":2000,"h":1358},"disclosure-draft-p1":{"src":"assets/disclosure-draft-p1.jpg","w":1588,"h":2246},"disclosure-draft-p2":{"src":"assets/disclosure-draft-p2.jpg","w":1588,"h":2246},"disclosure-draft-p3":{"src":"assets/disclosure-draft-p3.jpg","w":1588,"h":2246},"committee-notes-p1":{"src":"assets/committee-notes-p1.jpg","w":1588,"h":2246},"portal-ops-review-create-funding-round":{"src":"assets/portal-ops-review-create-funding-round.jpg","w":2000,"h":1971},"portal-issuer-offer-to-confirm":{"src":"assets/portal-issuer-offer-to-confirm.jpg","w":2000,"h":1250},"portal-phase-2-issuer-agreement-ready-to-sign":{"src":"assets/portal-phase-2-issuer-agreement-ready-to-sign.jpg","w":2000,"h":1250},"disclosure-p1":{"src":"assets/disclosure-p1.jpg","w":1588,"h":2246},"disclosure-p2":{"src":"assets/disclosure-p2.jpg","w":1588,"h":2246},"disclosure-p3":{"src":"assets/disclosure-p3.jpg","w":1588,"h":2246},"inv-02-campaign":{"src":"assets/inv-02-campaign.jpg","w":2000,"h":4811},"inv-02-campaign-schedule":{"src":"assets/inv-02-campaign-schedule.jpg","w":2000,"h":4992},"inv-04-qa":{"src":"assets/inv-04-qa.jpg","w":2000,"h":3418},"inv-02-updates":{"src":"assets/inv-02-updates.jpg","w":2000,"h":1972},"iss-03-funded":{"src":"assets/iss-03-funded.jpg","w":2000,"h":1429},"iss-repayments":{"src":"assets/iss-repayments.jpg","w":2000,"h":1901},"inv-01-browse":{"src":"assets/inv-01-browse.jpg","w":2000,"h":1661},"inv-05-amount":{"src":"assets/inv-05-amount.jpg","w":2000,"h":1531},"inv-06-declaration":{"src":"assets/inv-06-declaration.jpg","w":2000,"h":1569},"inv-07-payment":{"src":"assets/inv-07-payment.jpg","w":2000,"h":1390},"inv-08-confirmed":{"src":"assets/inv-08-confirmed.jpg","w":2000,"h":1372},"inv-09-portfolio":{"src":"assets/inv-09-portfolio.jpg","w":2000,"h":1639},"inv-09b-investments":{"src":"assets/inv-09b-investments.jpg","w":2000,"h":1210},"inv-10-repayment":{"src":"assets/inv-10-repayment.jpg","w":2000,"h":1860},"inv-11-late":{"src":"assets/inv-11-late.jpg","w":2000,"h":1924},"inv-12-status-set":{"src":"assets/inv-12-status-set.jpg","w":2000,"h":500}}};
+const STEPS = DATA.steps, IMG = DATA.img;
+const FOOT = 'Illustrative. Terra Agritech is fictional.';
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let cur = -1, view = 'main', stack = [], infoOn = false, flashT = 0;
+
+function img(name, cls) {
+  const m = IMG[name], el = document.createElement('img');
+  el.src = m.src; el.width = m.w; el.height = m.h; el.className = cls; el.alt = '';
+  return el;
+}
+const V = (s, vid) => vid === 'main' ? s : s.views[vid];
+const vlabel = (s, vid) => vid === 'main' ? s.label : s.views[vid].label;
+const vshort = (s, vid) => vid === 'main' ? s.short : (s.views[vid].short || s.views[vid].label);
+const vimgs = v => v.kind === 'doc' ? v.docs.flatMap(d => d.pages) : [v.img];
+
+function buildContents() {
+  const iss = STEPS.map((s, i) => [s, i]).filter(([s]) => s.lane === 'Issuer');
+  const inv = STEPS.map((s, i) => [s, i]).filter(([s]) => s.lane === 'Investor' && s.id !== 'labels');
+  const li = ([s, i]) => `<li><button data-go="${i}"><b>${s.pos}</b><span>${esc(s.title)}</span></button></li>`;
+  const lab = STEPS.findIndex(s => s.id === 'labels');
+  $('contents').innerHTML = `<div class="c-wrap">
+    <div class="c-brand">pitchIN · P2P financing</div>
+    <h1>pitchIN P2P · Issuer and investor journeys</h1>
+    <p class="c-lead">Terra Agritech (fictional) raises RM 500,000 of Business Term Financing; Nurul Huda invests RM 5,000. Screens are designs, except the live Raise page and application form.</p>
+    <div class="c-cols">
+      <div class="c-col"><h2>Issuer <span>${iss.length} steps</span></h2><ol>${iss.map(li).join('')}</ol></div>
+      <div class="c-col"><h2>Investor <span>${inv.length} steps</span></h2><ol>${inv.map(li).join('')}
+        ${lab >= 0 ? `<li class="extra"><button data-go="${lab}"><b>+</b><span>${esc(STEPS[lab].title)}</span></button></li>` : ''}</ol></div>
+    </div>
+    <div class="c-actions"><button class="btn primary big" data-go="0">Start &rarr;</button>
+      <span class="hint">Use Back and Next, or the arrow keys. Scroll inside each screen. Some screens have clickable areas: press H to show them.</span></div>
+    <div class="c-foot">${FOOT}</div></div>`;
+}
+
+function buildProgress() {
+  const lanes = [STEPS.filter(s => s.lane === 'Issuer').length, STEPS.filter(s => s.lane === 'Investor').length];
+  $('progress').innerHTML = lanes.map(n => `<div style="flex:${n}"><i></i></div>`).join('');
+}
+
+function setProgress(i) {
+  const nIss = STEPS.filter(s => s.lane === 'Issuer').length, nInv = STEPS.length - nIss;
+  const bars = $('progress').querySelectorAll('i');
+  const a = Math.min(i + 1, nIss) / nIss, b = Math.max(0, i + 1 - nIss) / nInv;
+  bars[0].style.width = (a * 100) + '%'; bars[1].style.width = (b * 100) + '%';
+}
+
+function renderInfo(s) {
+  const refs = s.refs ? `Rulebook ${esc(s.refs)}` : '';
+  $('info').innerHTML = `<div class="k">${esc(s.kicker)}</div><h3>${esc(s.title)}</h3>${s.text.map(t => `<p>${t}</p>`).join('')}
+    <div class="meta">${[refs, esc(s.foot || ''), FOOT].filter(Boolean).join('<br>')}</div>`;
+  $('info').classList.toggle('hidden', !infoOn);
+  $('ibtn').classList.toggle('on', infoOn);
+}
+
+function renderScreen(s, v, keepTop) {
+  const old = $('screen'), sc = old.cloneNode(false);
+  sc.className = 'screen' + (v.kind === 'doc' ? ' doc' : '');
+  old.replaceWith(sc);
+  let target = null;
+  if (v.kind === 'screen') {
+    const w = document.createElement('div'); w.className = 'shotwrap';
+    const el = img(v.img, 'shot'); w.appendChild(el);
+    (v.hot || []).forEach((h, k) => {
+      const b = document.createElement('button');
+      b.className = 'hot'; b.dataset.hot = k; b.title = h.tip; b.setAttribute('aria-label', h.tip);
+      b.style.cssText = `left:${h.r[0]}%;top:${h.r[1]}%;width:${h.r[2]}%;height:${h.r[3]}%`;
+      w.appendChild(b);
+    });
+    sc.appendChild(w);
+    if (v === s && s.prescroll) target = el;
+  } else if (v.kind === 'doc') {
+    v.docs.forEach(d => {
+      const l = document.createElement('div'); l.className = 'doc-label'; l.textContent = d.label; sc.appendChild(l);
+      d.pages.forEach(p => sc.appendChild(img(p, 'doc-page')));
+    });
+  } else {
+    const w = document.createElement('div'); w.className = 'labels-page';
+    w.innerHTML = `<h2>${esc(s.title)}</h2><p class="lead">${s.lead}</p>`;
+    w.appendChild(img(s.img, ''));
+    const n = document.createElement('div'); n.className = 'labels-notes';
+    n.innerHTML = s.notes.map(x => `<div><h3>${x.h}</h3><p>${x.p}</p></div>`).join('');
+    w.appendChild(n); sc.appendChild(w);
+  }
+  sc.scrollTop = 0;
+  if (keepTop != null) {
+    const go = () => { sc.scrollTop = keepTop; }; go(); requestAnimationFrame(go);
+  } else if (target) {
+    const go = () => { const r = target.getBoundingClientRect(); sc.scrollTop = Math.round(r.top - sc.getBoundingClientRect().top + sc.scrollTop + s.prescroll * r.height); };
+    go(); requestAnimationFrame(go);
+  }
+  sc.focus({ preventScroll: true });
+}
+
+function renderToggle(s) {
+  const t = $('toggle');
+  if (!s.toggle) { t.innerHTML = ''; return; }
+  const active = view === 'main' ? 'main' : (s.views[view].parent || view);
+  t.innerHTML = `<div>${s.toggle.map(id => `<button data-view="${id}" class="${id === active ? 'on' : ''}">${esc(vlabel(s, id))}</button>`).join('')}</div>`;
+}
+
+function renderChip(s) {
+  const c = $('backchip');
+  const show = view !== 'main' && !(s.toggle && s.toggle.includes(view));
+  c.classList.toggle('hidden', !show);
+  if (show) { const to = stack.length ? stack[stack.length - 1] : 'main'; c.dataset.to = to; c.innerHTML = `&larr; Back to ${esc(vshort(s, to))}`; }
+}
+
+function show(i, vid, keepTop) {
+  if (i < 0 || i >= STEPS.length) { cur = -1; $('view').classList.add('hidden'); $('contents').classList.remove('hidden'); $('contents').scrollTop = 0; return; }
+  const s = STEPS[i];
+  if (!vid || (vid !== 'main' && !s.views[vid])) vid = 'main';
+  if (i !== cur) stack = vid === 'main' ? [] : ['main'];
+  cur = i; view = vid;
+  const v = V(s, vid);
+  $('contents').classList.add('hidden'); $('view').classList.remove('hidden');
+  $('url').textContent = v.url || s.url;
+  renderScreen(s, v, keepTop);
+  renderToggle(s); renderChip(s);
+  $('hothint').classList.toggle('hidden', !(v.hot && v.hot.length));
+  $('title').innerHTML = `<span class="kk">${esc(s.kicker)}</span><span class="dash">&mdash;</span>${esc(s.title)}`;
+  $('sub').innerHTML = [s.refs ? `Rulebook ${esc(s.refs)}` : '', FOOT].filter(Boolean).join('<span class="sep">·</span>');
+  $('back').disabled = false;
+  $('next').disabled = i === STEPS.length - 1;
+  setProgress(i);
+  renderInfo(s);
+  // warm this step's other views and the next step's images
+  const warm = Object.values(s.views).flatMap(vimgs);
+  if (STEPS[i + 1]) warm.push(...vimgs(STEPS[i + 1]));
+  warm.forEach(n => { const p = new Image(); p.src = IMG[n].src; });
+}
+
+const hashFor = (i, vid) => i < 0 ? '' : '#' + STEPS[i].id + (vid && vid !== 'main' ? '/' + vid : '');
+function push(h) { if (location.hash !== h) history.pushState(null, '', h || location.pathname + location.search); }
+function go(i) { push(hashFor(i)); show(i); }
+function fromHash() {
+  const [id, vid] = location.hash.slice(1).split('/');
+  return [STEPS.findIndex(s => s.id === id), vid || 'main'];
+}
+
+// open another view of the current step; going back to the view we came from pops it
+function openView(vid, keep) {
+  const top = keep ? $('screen').scrollTop : null;
+  if (stack.length && stack[stack.length - 1] === vid) stack.pop(); else stack.push(view);
+  if (vid === 'main') stack = [];
+  push(hashFor(cur, vid));
+  show(cur, vid, top);
+}
+
+function act(a) {
+  if (a.step) { go(STEPS.findIndex(x => x.id === a.step)); return; }
+  if (a.scroll != null) {
+    const sc = $('screen'), r = sc.querySelector('.shotwrap').getBoundingClientRect();
+    sc.scrollTo({ top: sc.scrollTop + r.top - sc.getBoundingClientRect().top + a.scroll / 100 * r.height - 20, behavior: 'smooth' });
+    return;
+  }
+  if (a.view) openView(a.view, a.keep);
+}
+
+function flash() {
+  const sc = $('screen'), hs = [...sc.querySelectorAll('.hot')];
+  if (!hs.length) return;
+  const sr = sc.getBoundingClientRect();
+  const seen = hs.some(h => { const r = h.getBoundingClientRect(); return r.bottom > sr.top && r.top < sr.bottom; });
+  if (!seen) {
+    const r = hs.map(h => h.getBoundingClientRect()).sort((a, b) => a.top - b.top)[0];
+    sc.scrollTo({ top: sc.scrollTop + r.top - sr.top - sr.height / 3, behavior: 'smooth' });
+  }
+  sc.classList.remove('flash'); void sc.offsetWidth; sc.classList.add('flash');
+  clearTimeout(flashT); flashT = setTimeout(() => sc.classList.remove('flash'), 1800);
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-go]'); if (b) { go(+b.dataset.go); return; }
+  const h = e.target.closest('.hot'); if (h && cur >= 0) { act(V(STEPS[cur], view).hot[+h.dataset.hot].a); return; }
+  const t = e.target.closest('[data-view]');
+  if (t && cur >= 0) { if (t.dataset.view !== view) { stack = []; push(hashFor(cur, t.dataset.view)); show(cur, t.dataset.view); } return; }
+});
+$('backchip').onclick = () => openView($('backchip').dataset.to);
+$('hothint').onclick = () => flash();
+$('back').onclick = () => go(cur - 1);
+$('next').onclick = () => go(cur + 1);
+$('toc').onclick = () => go(-1);
+$('ibtn').onclick = () => { infoOn = !infoOn; if (cur >= 0) renderInfo(STEPS[cur]); $('screen').focus({ preventScroll: true }); };
+document.addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key;
+  if (cur < 0) {
+    if (k === 'ArrowRight' || k === 'PageDown' || k === 'Enter' && !e.target.closest('button')) { e.preventDefault(); go(0); }
+    return;
+  }
+  if (k === 'ArrowRight' || k === 'PageDown') { e.preventDefault(); if (cur < STEPS.length - 1) go(cur + 1); }
+  else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); go(cur - 1); }
+  else if (k === 'i' || k === 'I') { infoOn = !infoOn; renderInfo(STEPS[cur]); }
+  else if (k === 'h' || k === 'H') { flash(); }
+  else if (k === 'Escape') {
+    if (infoOn) { infoOn = false; renderInfo(STEPS[cur]); }
+    else if (!$('backchip').classList.contains('hidden')) openView($('backchip').dataset.to);
+    else go(-1);
+  }
+  else if ([' ', 'ArrowDown', 'ArrowUp', 'Home', 'End'].includes(k) && document.activeElement !== $('screen')) {
+    // focus is on a button or the page: scroll the screen instead of pressing the button
+    e.preventDefault();
+    const sc = $('screen'); sc.focus({ preventScroll: true });
+    const page = sc.clientHeight * 0.85;
+    if (k === ' ') sc.scrollBy({ top: e.shiftKey ? -page : page, behavior: 'smooth' });
+    else if (k === 'ArrowDown') sc.scrollBy({ top: 60 });
+    else if (k === 'ArrowUp') sc.scrollBy({ top: -60 });
+    else sc.scrollTop = k === 'Home' ? 0 : sc.scrollHeight;
+  }
+});
+function fromLocation() { const [i, vid] = fromHash(); if (i === cur && vid !== view) stack = vid === 'main' ? [] : ['main']; show(i, vid); }
+window.addEventListener('popstate', fromLocation);
+window.addEventListener('hashchange', () => { const [i, vid] = fromHash(); if (i !== cur || vid !== view) fromLocation(); });
+buildContents(); buildProgress(); { const [i, vid] = fromHash(); show(i, vid); }
+</script>
+</body>
+</html>
