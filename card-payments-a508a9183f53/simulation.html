@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card payments: try the numbers — pitchIN</title>
+<style>
+  :root{--ink:#16181d;--mute:#666b76;--line:#e3e4e8;--bg:#fff;--soft:#f5f6f8;--acc:#1f3a68}
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+  main{max-width:820px;margin:0 auto;padding:36px 20px 90px}
+  .kick{font-size:13px;color:var(--mute)}
+  h1{font-size:32px;line-height:1.2;margin:6px 0 8px}
+  h2{font-size:21px;margin:40px 0 6px;padding-top:18px;border-top:1px solid var(--line)}
+  h2 .n{color:var(--acc);margin-right:8px}
+  p{margin:8px 0}
+  .mute{color:var(--mute);font-size:14px}
+  a{color:var(--acc);font-weight:600}
+  .ans{border:2px solid var(--acc);border-radius:14px;padding:16px 20px;margin-top:18px}
+  .now{font-size:14px;color:var(--mute);margin:16px 0 0}
+  .hd{position:sticky;top:0;z-index:6;background:#fff;border:2px solid var(--acc);border-radius:14px;padding:10px 16px;margin-top:10px;box-shadow:0 6px 14px -10px rgba(0,0,0,.35)}
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr)}
+  .kpi{padding:2px 12px 2px 0}
+  .kpi+.kpi{padding-left:14px;border-left:1px solid var(--line)}
+  .kpi .lab{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+  .kpi .v{font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.15;color:var(--acc)}
+  .kpi .t{font-size:13px;color:var(--mute)}
+  .kpi .d{display:inline-block;white-space:nowrap;font-size:12.5px;font-weight:600;color:#fff;border-radius:6px;padding:1px 7px;margin-top:4px}.kpi .d b{font-size:15px}.kpi .d.w{background:#b3261e}.kpi .d.g{background:#1b6e45}.whyd{margin-top:10px}
+  .hd.c .t,.hd.c .key{display:none}.hd.c{padding:6px 14px}
+  .tg{display:inline-flex;align-items:center;gap:5px;cursor:pointer;font-weight:600;font-size:12.5px;color:var(--acc);margin-left:auto;flex:none}
+  .tg input{display:none}.tg span{width:32px;height:18px;border-radius:9px;background:#c9ccd3;position:relative;transition:.15s}
+  .tg span::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:.15s}
+  .tg input:checked+span{background:var(--acc)}.tg input:checked+span::after{left:16px}.tg em{font-style:normal;width:22px}
+  .ctl.off input[type=range],.ctl.off .val,.ctl.off .help{opacity:.35}
+  .kpi .m{font-size:13px;color:var(--ink);margin-top:2px}.kpi .m b{font-variant-numeric:tabular-nums}
+  .hd.c .m2{display:none}
+  .kpi .pcl{font-size:13px;color:var(--mute);margin-top:2px}.kpi .pcl b{font-size:22px;color:var(--acc);font-weight:800;font-variant-numeric:tabular-nums;margin-right:2px}
+  .two2{display:grid;gap:0}.two2>div{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+  .two2 .v{font-size:30px}.two2 .v2{color:var(--ink)}.two2 .u{font-size:12.5px;color:var(--mute);line-height:1.2}
+  .kpi .nc{font-size:13px;color:var(--ink);margin-top:2px}.kpi .nc b{font-size:15px}
+  .hd.c .two2 .u{font-size:10px}.hd.c .two2 .v{font-size:20px}
+  @media (max-width:800px){.two2 .v{font-size:22px}}
+  @media (max-width:600px){.two2{grid-template-columns:1.2fr 1fr;gap:10px}.kpi .nc{font-size:11px}.kpi .nc b{font-size:12px}.hd.c .nc{display:none}.hd.c .two2 .u{display:block;font-size:9px;line-height:1.1;max-height:10px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.hd.c .key,.hd.c .bmini,.hd.c .kpi:last-child .u{display:none}.hd.c .two2>div{display:block}.hd.c .kpi .lab{font-size:9.5px}.hd.c .kpi .d{font-size:10px}.two2>div{display:block}.two2 .v{font-size:19px}.hd.c .two2 .v{font-size:16px}.two2 .u{max-width:none;font-size:10.5px}}
+  .hd .key{font-size:12.5px;color:var(--mute);margin:6px 0 0;border-top:1px solid var(--line);padding-top:5px}
+  .why{margin:10px 0 0;padding:0;list-style:none}
+  .why li{font-size:14px;margin:3px 0;color:var(--mute)}
+  .why b{color:var(--ink)}
+  @media (min-width:601px){.hd.c .kpi .v{font-size:24px}}
+  .kpi .o{font-size:12px;color:var(--mute);margin-top:2px}.hd.c .o{display:none}
+  @media (max-width:800px){.kpi .v{font-size:26px}.kpi .d{font-size:11.5px}}
+  @media (max-width:600px){.hd{padding:8px 10px}.kpi{padding:0 6px 0 0}.kpi+.kpi{padding-left:8px}.kpi .lab{font-size:10px}.kpi{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px}.kpi .lab{width:100%}.kpi .v{font-size:22px}.hd.c .kpi .lab{width:auto}.hd.c .kpi .v{font-size:18px}.kpi{min-width:0}.kpi .t{display:none}.kpi .m2{display:none}.kpi .lab{letter-spacing:0}.kpis{grid-template-columns:1fr}.kpi+.kpi{padding-left:0;border-left:0;border-top:1px solid var(--line);margin-top:4px;padding-top:4px}.kpi .pcl{font-size:11.5px}.kpi .pcl b{font-size:15px}.kpi .d{margin-top:2px}.hd.c .pcl{display:none}.kpi .d{font-size:10.5px;padding:1px 4px}.hd .key{font-size:11px}h1{font-size:26px}}
+  .ctls{display:grid;grid-template-columns:1fr 1fr;gap:6px 28px}
+  @media (max-width:600px){.ctls{grid-template-columns:1fr}}
+  .ctl{padding:12px 0;border-bottom:1px solid var(--line)}
+  .ctl .q{font-weight:600;font-size:15px;display:flex;justify-content:space-between;gap:10px}
+  .ctl .q .val{font-variant-numeric:tabular-nums;color:var(--acc);white-space:nowrap}
+  .ctl .help{font-size:13px;color:var(--mute);margin-top:4px}
+  .rn{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--acc);color:#fff;font-size:12px;font-weight:700;margin-right:6px;flex:none}
+  .optl{font-size:11.5px;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:0 5px;margin-left:4px;font-weight:500}
+  input[type=range]{width:100%;margin:8px 0 0;accent-color:var(--acc)}
+  input[type=number]{width:64px;font:inherit;font-size:14px;padding:3px 6px;border:1px solid var(--line);border-radius:6px;text-align:right}
+  .seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .seg button{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 11px;cursor:pointer;color:var(--ink)}
+  .seg button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+  table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;font-size:14.5px;vertical-align:top}
+  th{font-size:12px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+  td.r,th.r{text-align:right;white-space:nowrap}
+  tr.tot td{font-weight:800;border-top:2px solid var(--ink);border-bottom:0}
+  tr.sel td{font-weight:700;background:var(--soft)}
+  .tw{overflow-x:auto}
+  details{margin-top:14px;border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+  summary{cursor:pointer;font-weight:600}
+  details[open] summary{margin-bottom:8px}
+  .bar{display:flex;height:10px;border-radius:5px;overflow:hidden;margin-top:8px;background:var(--soft)}
+  .bar span{display:block;height:100%}
+  .legend{font-size:12.5px;color:var(--mute);display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+  .legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px}
+  ul{padding-left:20px;margin:6px 0}li{font-size:14px;margin:4px 0}
+  .rst{font:inherit;font-size:13px;border:1px solid var(--acc);color:var(--acc);background:#fff;border-radius:7px;padding:2px 9px;cursor:pointer;margin-left:6px}
+  @media (max-width:600px){th,td{padding:7px 5px;font-size:13px}th{font-size:10.5px}}
+  .basis{margin:10px 0 14px;border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+  .basis .bl{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:700;margin-bottom:6px}.basis .bl span{text-transform:none;letter-spacing:0;font-weight:400}
+  .basis .bg{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+  .basis .bg b{display:block;font-size:19px;color:var(--acc);font-variant-numeric:tabular-nums}
+  .basis .bg span{display:block;font-size:11.5px;color:var(--mute);line-height:1.3}
+  @media (max-width:800px){.basis .bg{grid-template-columns:repeat(3,1fr)}}
+  @media (max-width:600px){.basis .bg{grid-template-columns:repeat(2,1fr)}}
+  .bmini{display:none;font-size:11px;color:var(--mute);border-top:1px solid var(--line);margin-top:4px;padding-top:3px}
+  .hd.c .bmini{display:block}
+  .basis .chg{font-size:11px;color:var(--acc)}
+  .basis .at input[type=range]{width:100%;margin:6px 0 2px}
+  .seg.mini{display:flex;gap:3px;margin:6px 0 2px;flex-wrap:wrap}.seg.mini button{font-size:11px;padding:2px 6px}
+  .basis .bg{grid-template-columns:repeat(3,1fr)!important;gap:12px 18px}
+  @media (max-width:600px){.basis .bg{grid-template-columns:repeat(2,1fr)!important}}
+  .basis .at.dim b,.basis .at.dim input{opacity:.45}
+  .st{width:100%;border-collapse:collapse;font-size:13px;margin-top:4px}
+  .st td{padding:3px 0;border:0;vertical-align:top}.st td.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:8px}
+  .st td:first-child{white-space:nowrap}.st .sn{white-space:normal}
+  .st .sn{font-size:11px;color:var(--mute)}.st .sn b{color:var(--acc);font-size:13px}
+  .st tr.ck td{color:var(--acc);font-weight:600}
+  .st tr.keep td{border-top:1.5px solid var(--ink);padding-top:6px;font-weight:800;font-size:15px}
+  .st tr.keep td.r{font-size:24px;color:var(--acc)}
+  @media (max-width:900px){.st tr.keep td.r{font-size:19px}.st{font-size:12.5px}}
+  .kpi .ncb .np{font-weight:400;font-size:12px;color:var(--mute)}.kpi .ncb{margin:4px 0 8px;padding:2px 0 2px 9px;border-left:3px solid var(--acc);font-size:14px;font-weight:700}.kpi .ncb b{font-size:17px;color:var(--acc)}.kpi .ncb .sn{font-size:11px;font-weight:400;color:var(--mute)}.kpi .ncb .d{margin-top:4px;white-space:normal;font-weight:600}.kpi .ncb .d b{color:inherit;font-size:inherit}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))!important}.kpi{min-width:0}
+  .hd.c .ncb .sn,.hd.c .ncb .d .x{display:none}.hd.c .ncb{margin-top:3px;padding:2px 6px}
+  .st tr.wo td{color:var(--mute);font-size:12px;padding-top:0}.hd.c .st tr.wo{display:none}
+  .st .cp{font-weight:800;background:var(--acc);color:#fff;border-radius:4px;padding:0 5px;font-size:12px;margin-left:3px}.st tr.wo td{text-align:right;white-space:normal!important}.st{table-layout:fixed}.st td.r{width:58%}.st tr.keep td.r{font-size:20px!important}
+  .kpi .was{font-size:11.5px;color:var(--mute);margin-top:3px;font-weight:400}.hd.c .was{display:none}.st .cp{display:inline-block}
+  .st .pcv{font-size:15px;font-weight:800;color:var(--acc);white-space:normal;line-height:1.2}.st .pcv small{display:block;font-size:11px;font-weight:500}.st td.r .was{white-space:normal}.kpi .ncb .sum{font-size:11.5px;font-weight:500;color:var(--mute)}.hd.c .ncb .sum,.hd.c .st .pcv{display:none}
+  .kpi .cmp{font-size:11.5px;color:var(--mute);margin-top:4px}
+  .hd.c .st tr:not(.keep):not(.ck),.hd.c .cmp,.hd.c .st .sn{display:none}.hd.c .st tr.keep td.r{font-size:18px}.hd.c .st tr.keep td{padding-top:2px}
+  @media (max-width:600px){.kpis{grid-template-columns:1fr!important}.st{font-size:12px}.st tr.keep td.r{font-size:20px}.hd.c .st tr.ck{display:none}.hd.c .st tr.keep td{font-size:12px}.hd.c .st tr.keep td.r{font-size:15px}}
+  .kpi .hk{display:flex;gap:10px;flex-wrap:nowrap;justify-content:space-between;align-items:baseline;margin-top:4px}.kpi .hl{font-weight:800;font-size:14px}.kpi .hv{font-weight:800;font-size:24px;color:var(--acc);font-variant-numeric:tabular-nums}
+  .kpi .hwo{text-align:right;font-size:12px;color:var(--mute);margin-bottom:6px}
+  .kpi .hp{font-size:13px;margin-top:4px}.kpi .hp b{color:var(--acc);font-size:16px}.kpi .hp .was{color:var(--mute);font-size:12px}
+  .kpi details.brk{margin-top:8px;border-top:1px solid var(--line)}.kpi details.brk summary{cursor:pointer;font-size:12px;font-weight:700;color:var(--acc);padding:5px 0}
+  .hd.c .hwo,.hd.c .hp,.hd.c details.brk,.hd.c .ncb{display:none}.hd.c .kpi .hv{font-size:18px}
+  @media (max-width:600px){.kpi .hv{font-size:20px}.kpi .hwo{text-align:right}}
+  /* aligned results grid */
+  #kpis .kpi{display:flex;flex-direction:column}
+  #kpis .kpi .lab{min-height:2.7em}
+  #kpis .kpi .hk{margin-top:2px}
+  #kpis .kpi .hwo{text-align:right;min-height:1.4em}
+  #kpis .kpi .ncb{min-height:1.6em;display:block;line-height:1.6em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #kpis .kpi .hp{min-height:2.6em;line-height:1.35}
+  #kpis details.brk{border:0;border-top:1px solid var(--line);border-radius:0;padding:6px 0 0;margin-top:auto}
+  #kpis details.brk summary{padding:2px 0}
+  #kpis .st a.chg{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}
+  @media (max-width:600px){#kpis .kpi .lab,#kpis .kpi .hp,#kpis .kpi .hwo{min-height:0}#kpis .kpi .ncb{white-space:normal}}
+</style>
+</head>
+<body>
+<main>
+  <div class="kick"><a href="index.html">← Back to the overview</a> · pitchIN · for senior management · Dec 2026</div>
+  <h1>Card payments: try the numbers</h1>
+  <p>Opens on the overview's four rules. Switch a rule off, or move any setting below.</p>
+
+  <p class="now"><span id="now" hidden></span><button id="reset" class="rst" style="margin-left:0">Reset to the overview's settings</button></p>
+  <div class="hd">
+    <div class="kpis" id="kpis"></div>
+    <p class="key">The example campaign's size and fee are set in section 2.</p>
+    <div class="bmini" id="bmini"></div>
+    
+    
+  </div>
+  <div class="basis"><div class="bl">Based on these assumptions <span>· drag to change</span></div><div class="bg" id="basis"><div class="at"><b id="bv0"></b><span id="bt0"></span><input autocomplete="off" type="range" id="aTr" min="20" max="300" step="10" data-src="tr"></div><div class="at"><b id="bv1"></b><span id="bt1"></span><input autocomplete="off" type="range" id="aFee" min="3" max="8" step="0.05"><a href="#" class="chg" data-go="bandsD">by campaign size ↓</a></div><div class="at"><b id="bv2"></b><span id="bt2"></span><input autocomplete="off" type="range" id="aRf" min="0" max="40" step="1" data-src="rf"></div><div class="at"><b id="bv3"></b><span id="bt3"></span><input autocomplete="off" type="range" id="aCard" min="0" max="100" step="1"><a href="#" class="chg" data-go="preset">credit, debit, foreign ↓</a></div><div class="at"><b id="bv4"></b><span id="bt4"></span><div class="seg mini" id="aGw"><button data-v="CHIP">CHIP</button><button data-v="ADAPTIS">ADAPTIS</button><button data-v="Billplz">Billplz</button></div></div><div class="at"><b id="bv5"></b><span id="bt5"></span><input autocomplete="off" type="range" id="aOp" min="0" max="100" step="10" data-src="op"></div></div></div>
+  <details class="whyd"><summary>How each figure is made up</summary><ul class="why" id="why"></ul></details>
+
+  <h2><span class="n">1</span>The four rules</h2>
+  <div class="ctls">
+    <div class="ctl"><div class="q"><span><span class="rn">1</span>Charge 3 days before cooling-off ends</span><label class="tg"><input autocomplete="off" type="checkbox" id="on1" checked><span></span><em id="on1T">On</em></label></div>
+      <div class="help" id="whenH"></div></div>
+    <div class="ctl"><div class="q"><span><span class="rn">2</span>Minimum success fee</span><span class="val" id="mfV"></span><label class="tg"><input autocomplete="off" type="checkbox" id="on2" checked><span></span><em id="on2T">On</em></label></div>
+      <input autocomplete="off" id="mf" type="range" min="0" max="7" step="0.5" value="5">
+      <div class="help">Campaigns below this stay on online banking.</div></div>
+    <div class="ctl"><div class="q"><span><span class="rn">3</span>Smallest card investment <span class="optl">optional rule</span></span><span class="val" id="mnV"></span><label class="tg"><input autocomplete="off" type="checkbox" id="on3" checked><span></span><em id="on3T">On</em></label></div>
+      <input autocomplete="off" id="mn" type="range" min="0" max="10" step="1" value="5">
+      <div class="help">Below this, investors pay by online banking.</div></div>
+    <div class="ctl"><div class="q"><span><span class="rn">4</span>Set-up fee the issuer pays us</span><span class="val" id="suV"></span><label class="tg"><input autocomplete="off" type="checkbox" id="on4" checked><span></span><em id="on4T">On</em></label></div>
+      <input autocomplete="off" id="su" type="range" min="0" max="20000" step="500" value="5000">
+      <div class="help">One-off, paid when a campaign that offers cards closes.</div></div>
+  </div>
+
+  <h2><span class="n">2</span>One campaign</h2>
+  <div class="ctls">
+    <div class="ctl"><div class="q"><span>Amount raised</span><span class="val" id="szV"></span></div>
+      <input autocomplete="off" id="sz" type="range" min="0.5" max="30" step="0.5" value="10"></div>
+    <div class="ctl"><div class="q"><span>Our success fee</span><span class="val" id="feV"></span></div>
+      <input autocomplete="off" id="fe" type="range" min="2" max="8" step="0.25" value="5">
+      <div class="help" id="feH"></div></div>
+    <div class="ctl"><div class="q"><span>If it fails: pledged before it fails</span><span class="val" id="cfV"></span></div>
+      <input autocomplete="off" id="cf" type="range" min="10" max="100" step="10" value="50">
+      <div class="help">As a share of its target.</div></div>
+  </div>
+  <details><summary>The campaign in figures</summary><div class="tw"><table id="cTable"></table></div></details>
+
+  <h2><span class="n">3</span>The year, 2027</h2>
+  <div class="ctls">
+    <div class="ctl"><div class="q"><span>Total raised</span><span class="val" id="trV"></span></div>
+      <input autocomplete="off" id="tr" type="range" min="20" max="300" step="10" value="100"></div>
+    <div class="ctl"><div class="q"><span>Refunded from failed campaigns, as % of total raised</span><span class="val" id="rfV"></span></div>
+      <input autocomplete="off" id="rf" type="range" min="0" max="40" step="1" value="15"></div>
+    <div class="ctl"><div class="q"><span>Issuers who take up cards</span><span class="val" id="opV"></span></div>
+      <input autocomplete="off" id="op" type="range" min="0" max="100" step="10" value="100">
+      <div class="help">Of the campaigns allowed by rule 2.</div></div>
+    <div class="ctl"><div class="q"><span>Extra raised because of cards</span><span class="val" id="grV"></span></div>
+      <input autocomplete="off" id="gr" type="range" min="0" max="30" step="1" value="0">
+      <div class="help">No data yet; 0% shows the cost alone.</div></div>
+  </div>
+  <details><summary>The year in figures</summary><div class="tw"><table id="pTable"></table></div></details>
+  <details id="bandsD"><summary>Campaign sizes and success fees</summary>
+    <p class="mute">Type over the numbers. "Share of money" should add up to 100%.</p>
+    <div class="tw"><table id="bands"></table></div></details>
+
+  <h2><span class="n">4</span>More settings</h2>
+  <details id="moreSet" style="margin-top:0"><summary>Provider, e-wallets, card cap, staff time and how investors pay</summary>
+  <div class="ctls">
+    <div class="ctl"><div class="q"><span>Provider</span></div>
+      <div class="seg" id="gw"><button data-v="CHIP" class="on">CHIP</button><button data-v="ADAPTIS">ADAPTIS</button><button data-v="Billplz">Billplz</button></div>
+      <div class="help" id="gwH"></div></div>
+    <div class="ctl"><div class="q"><span>E-wallets (Touch 'n Go and others)</span></div>
+      <div class="seg" id="ewal"><button data-v="on">Allow</button><button data-v="off" class="on">Don't allow</button></div>
+      <div class="help" id="ewalH"></div></div>
+    <div class="ctl"><div class="q"><span>Most on a card per investment</span><span class="val" id="mxV"></span></div>
+      <input autocomplete="off" id="mx" type="range" min="0" max="9" step="1" value="4">
+      <div class="help">Above this, the rest is paid by online banking.</div></div>
+    <div class="ctl" id="staffNote" style="grid-column:1/-1"><div class="q"><span>Our staff time per campaign that offers cards</span><span class="val" id="adV"></span></div>
+      <input autocomplete="off" id="ad" type="range" min="0" max="5000" step="250" value="1000">
+      <div class="help"><b>What it is:</b> the extra work cards create for payment ops and finance, beyond online banking. It covers matching CHIP's card payouts (paid in batches every 2 business days, fees already taken off) against investments, answering investors' questions about card charges and failed charges at the end, and handling card disputes (chargebacks). <b>RM1,000 per campaign is our estimate, not measured data.</b> Drag to change it.</div></div>
+    <div class="ctl" style="grid-column:1/-1"><div class="q"><span>How investors pay</span></div>
+      <div class="seg" id="preset"><button data-v="low">Few use cards</button><button data-v="typical" class="on">Typical</button><button data-v="consumer">Many small investors</button><button data-v="overseas">Many overseas investors</button></div>
+      <div class="bar" id="bar"></div><div class="legend" id="legend"></div>
+      <div class="help" id="rateH"></div></div>
+  </div>
+  <details><summary>Fine-tune the payment mix and online banking</summary>
+    <div class="ctls">
+      <div class="ctl"><div class="q"><span>Local credit card</span><span class="val" id="crV"></span></div><input autocomplete="off" id="cr" type="range" min="0" max="100" step="1"></div>
+      <div class="ctl"><div class="q"><span>Local debit card</span><span class="val" id="dbV"></span></div><input autocomplete="off" id="db" type="range" min="0" max="100" step="1"></div>
+      <div class="ctl"><div class="q"><span>Foreign card</span><span class="val" id="fxV"></span></div><input autocomplete="off" id="fx" type="range" min="0" max="100" step="1"></div>
+      <div class="ctl"><div class="q"><span>E-wallet</span><span class="val" id="ewV"></span></div><input autocomplete="off" id="ew" type="range" min="0" max="100" step="1"></div>
+      <div class="ctl"><div class="q"><span>Online banking</span></div>
+        <div class="seg" id="scope"><button data-v="cards" class="on">Keep our own link</button><button data-v="all">Move to the provider</button></div>
+        <div class="help" id="scopeH"></div></div>
+      <div class="ctl"><div class="q"><span>Average online-banking payment</span><span class="val" id="tkV"></span></div><input autocomplete="off" id="tk" type="range" min="1000" max="60000" step="1000" value="37000">
+        <div class="help">Only matters if online banking moves to the provider.</div></div>
+    </div>
+    <p class="mute">Shares of money that could go on a card, before rule 3 and the card cap.</p>
+  </details>
+  </details>
+  <details><summary>The same year with each provider</summary><div class="tw"><table id="pProv"></table></div></details>
+
+  <details><summary>Full assumptions and method</summary>
+    <ul>
+      <li>All inputs are estimates, not data: payment mix, refunds, campaign sizes and investment sizes.</li>
+      <li>Saved card: no hold on the investor's credit. The provider keeps a secure token and we charge it once. Charges that fail at the end are not modelled.</li>
+      <li>Refunds: CHIP keeps its card fee when we refund; ADAPTIS says it gives its fee back, but states no time limit.</li>
+      <li>Set-up fees are counted only on campaigns that close. Figures are before 8% SST.</li>
+      <li>Sources: CHIP proposal 30 Nov 2026 · ADAPTIS fee structure 9 Dec 2026 · Billplz published rates · pitchIN fee schedule.</li>
+    </ul>
+  </details>
+</main>
+<script>
+const GW={
+  CHIP:{cr:.0135,db:.01,fx:.029,ew:.012,fpx:.80,fixed:0,reversed:false,h:'Lowest card rates, no set-up fee for us. Keeps its card fee if we refund.'},
+  ADAPTIS:{cr:.014,db:.014,fx:.035,ew:.012,fpx:null,fixed:11016,reversed:true,h:'Slightly higher rates and RM11,016 set-up for us. Says it gives its card fee back on refunds.'},
+  Billplz:{cr:.018,db:.018,fx:.038,ew:.015,fpx:1.25,fixed:0,reversed:false,h:'Published prices only, no offer to us. Highest card rates.'}};
+const PRESET={low:{cr:5,db:3,fx:1,ew:1},typical:{cr:15,db:5,fx:2,ew:3},consumer:{cr:30,db:10,fx:2,ew:13},overseas:{cr:15,db:5,fx:25,ew:0}};
+const COL={bank:'#d9dce3',cr:'#1f3a68',db:'#5a77a8',fx:'#9db0d1',ew:'#c9d3e6'};
+const NAME={bank:'Online banking',cr:'Local credit card',db:'Local debit card',fx:'Foreign card',ew:'E-wallet'};
+const BUCKETS=[[300,.01],[750,.02],[1500,.04],[3500,.08],[7500,.10],[15000,.10],[30000,.20],[75000,.15],[150000,.10],[500000,.20]];
+const MINS=[0,500,1000,2000,3000,5000,10000,20000,30000,50000,100000];
+const MAXS=[5000,10000,20000,30000,50000,100000,200000,300000,500000,Infinity];
+const BANDS=[['Up to RM3m',2e6,10,7],['RM3m–5m',4e6,15,6],['RM5m–10m',8e6,35,5],['RM10m–15m',12e6,20,4.5],['Above RM15m',20e6,20,4]];
+const direct=t=>Math.min(Math.max(.002*t,.06),.80);
+const $=id=>document.getElementById(id);
+const rm=v=>'RM'+Math.round(Math.abs(v)).toLocaleString('en-MY');
+const rmS=v=>Math.round(v)===0?'RM0':(v<0?'−':'+')+rm(v);
+const rmK=v=>{const a=Math.abs(v);return (v<0?'−':'')+(a>=1e6?'RM'+(+(a/1e6).toFixed(2))+'m':'RM'+Math.round(a/1000)+'k')};
+const rmM=v=>{const a=Math.abs(v);return a>=1e6?'RM'+(+(a/1e6).toFixed(1))+'m':rm(v)};
+const pc=(v,d=2)=>{let t=(v*100).toFixed(d);if(t.includes('.'))t=t.replace(/0+$/,'').replace(/\.$/,'');return t+'%'};
+let gw='CHIP',scope='cards',when='later',ewal='off';
+function seg(id,cb){document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.toggle('on',x===b));cb(b.dataset.v);draw()})}
+seg('gw',v=>gw=v);['on1','on2','on3','on4'].forEach(k=>$(k).onchange=draw);seg('ewal',v=>ewal=v);seg('scope',v=>scope=v);
+seg('preset',v=>{for(const k in PRESET[v])$(k).value=PRESET[v][k]});
+['cr','db','fx','ew'].forEach(k=>{$(k).value=PRESET.typical[k];$(k).oninput=()=>{const s=['cr','db','fx','ew'].reduce((a,x)=>a+ +$(x).value,0);if(s>100)$(k).value=+$(k).value-(s-100);document.querySelectorAll('#preset button').forEach(x=>x.classList.remove('on'));draw()}});
+['su','mn','mx','sz','fe','cf','tr','rf','op','gr','ad','tk','mf'].forEach(k=>$(k).oninput=draw);
+
+function P(){when=$('on1').checked?'later':'now';return{su:$('on4').checked?+$('su').value:0,mn:$('on3').checked?MINS[$('mn').value]:0,mx:MAXS[$('mx').value],size:$('sz').value*1e6,fee:$('fe').value/100,
+  cf:$('cf').value/100,total:$('tr').value*1e6,rf:$('tr').value*1e6*$('rf').value/100,op:$('op').value/100,
+  gr:$('gr').value/100,ad:+$('ad').value,tk:+$('tk').value,mf:$('on2').checked?+$('mf').value:0,gw}}
+function eligible(p){return BUCKETS.reduce((a,[amt,sh])=>a+(amt>=p.mn?sh*Math.min(1,p.mx/amt):0),0)}
+function mix(p){const e=eligible(p);const m={cr:$('cr').value/100*e,db:$('db').value/100*e,fx:$('fx').value/100*e,ew:ewal==='on'?$('ew').value/100*e:0};m.bank=1-m.cr-m.db-m.fx-m.ew;return m}
+function rates(p){
+  const G=GW[p.gw],m=mix(p),t=p.tk,via=scope==='all'&&G.fpx!==null;
+  const card=m.cr*G.cr+m.db*G.db+m.fx*G.fx+m.ew*G.ew;
+  const cost=card+m.bank*(via?G.fpx:direct(t))/t-direct(t)/t;
+  const ewFee=m.ew*G.ew;
+  const lost=(G.reversed?0:(when==='later'?ewFee:card))+(via?m.bank*(G.fpx-direct(t))/t:0);
+  return{m,card,cost,lost,G};
+}
+function campaign(p){
+  const r=rates(p),F=p.size*p.fee,cardFees=p.size*r.cost,lost=p.size*p.cf*r.lost;
+  const win={fee:F,setup:p.su,card:-cardFees,ops:-p.ad};win.net=win.fee+win.setup+win.card+win.ops;
+  const fail={setup:p.su,lostF:-lost,ops:-p.ad};fail.net=fail.setup+fail.lostF+fail.ops;
+  return{r,win,fail,F};
+}
+function platform(p){
+  const r=rates(p);const share=BANDS.reduce((a,b)=>a+b[2],0)||1;if(!BANDS.some(b=>b[2]>0))p={...p,total:0};
+  let base=0,feesBank=0,fees=0,n=0,cardMoney=0,nCards=0,onFee=0;
+  for(const [,sz,sh,f] of BANDS){const b=p.total*sh/share;const on=f>=p.mf?p.op:0;const g=b*on*(1+p.gr)+b*(1-on);
+    const nb=sh>0?Math.max(1,Math.round(b/sz)):0;
+    base+=b;feesBank+=b*f/100;fees+=g*f/100;cardMoney+=b*on*(1+p.gr);onFee+=b*on*f/100;n+=nb;nCards+=Math.round(nb*on)}
+  const onShare=base?cardMoney/(1+p.gr)/base:0, onAvg=cardMoney?onFee*(1+p.gr)/cardMoney:0;
+  const L={fees,setup:nCards*p.su,card:-cardMoney*r.cost,lost:-p.rf*onShare*r.lost,ops:-nCards*p.ad,fixed:nCards>0?-r.G.fixed:0};
+  L.net=L.fees+L.setup+L.card+L.lost+L.ops+L.fixed;
+  const extra=fees-feesBank, diff=L.net-feesBank, cost=-(L.card+L.lost+L.ops+L.fixed+L.setup);
+  return{r,n,nCards,L,feesBank,extra,diff,cost,be:onAvg?Math.max(0,cost)/onAvg:0};
+}
+function bandsTable(){
+  let h=`<tr><th>Campaign size</th><th class="r">Share of money</th><th class="r">Success fee</th></tr>`;
+  BANDS.forEach((b,i)=>{h+=`<tr><td>${b[0]}</td><td class="r"><input autocomplete="off" type="number" min="0" max="100" step="5" value="${b[2]}" data-i="${i}" data-k="2"> %</td><td class="r"><input autocomplete="off" type="number" min="0" max="10" step="0.25" value="${b[3]}" data-i="${i}" data-k="3"> %</td></tr>`});
+  h+=`<tr class="tot"><td>All campaigns</td><td class="r" id="bS"></td><td class="r" id="bF"></td></tr>`;
+  $('bands').innerHTML=h;
+  $('bands').querySelectorAll('input').forEach(el=>el.oninput=()=>{BANDS[+el.dataset.i][+el.dataset.k]=Math.max(0,+el.value||0);draw()});
+}
+function draw(){
+  const p=P(), r=rates(p), C=campaign(p), Y=platform(p);
+  if(!BASE)BASE={cost:Y.cost,yr:Y.L.net,win:C.win.net,fail:C.fail.net};
+  const dlt=(v,b,lab,up)=>Math.round(v)===Math.round(b)?'':`<div class="d">${up(Math.abs(v-b))} ${v<b?'worse':'better'} than the overview (${lab})</div>`;
+  const chg=d=>rm(d);
+  [1,2,3,4].forEach(n=>{const c=$('on'+n).checked;$('on'+n+'T').textContent=c?'On':'Off';$('on'+n).closest('.ctl').classList.toggle('off',!c)});
+  $('whenH').textContent=when==='later'?'Card saved at pledge; no one charged if the campaign fails.':'Off: charged when they invest; card fee lost if we refund.';
+  $('mfV').textContent=pc(+$('mf').value/100);$('mnV').textContent=rm(MINS[$('mn').value]);$('suV').textContent=rm(+$('su').value);
+  $('szV').textContent=rmM(p.size);$('feV').textContent=pc(p.fee);$('cfV').textContent=pc(p.cf,0)+' ('+rmM(p.size*p.cf)+')';
+  $('feH').innerHTML=p.fee*100<p.mf?`Below the ${pc(p.mf/100)} minimum in rule 2, so this campaign wouldn't offer cards. Figures show what cards would do if it did.`:'';
+  $('trV').textContent=rmM(p.total);$('rfV').textContent=$('rf').value+'% ('+rmM(p.rf)+')';$('opV').textContent=pc(p.op,0);$('grV').textContent=pc(p.gr,0);
+  $('gwH').textContent=r.G.h;
+  $('ewalH').textContent=ewal==='off'?'Cards only.':'E-wallets can\'t be saved, so e-wallet investors pay at pledge and are refunded if the campaign fails.';
+  $('mxV').textContent=p.mx===Infinity?'no limit':rm(p.mx);$('adV').textContent=rm(p.ad);$('tkV').textContent=rm(p.tk);
+  for(const k of ['cr','db','fx','ew'])$(k+'V').textContent=$(k).value+'%';
+  $('scopeH').textContent=scope==='cards'?'Online banking stays on our own link, as today.':(r.G.fpx===null?'ADAPTIS did not quote online banking, so it stays on our link.':`RM${r.G.fpx.toFixed(2)} a payment through ${gw}.`);
+  const cs=1-r.m.bank;
+  $('bar').innerHTML=['cr','db','fx','ew','bank'].map(k=>`<span style="width:${r.m[k]*100}%;background:${COL[k]}"></span>`).join('');
+  $('legend').innerHTML=['cr','db','fx','ew','bank'].filter(k=>k!=='ew'||ewal==='on').map(k=>`<span><i style="background:${COL[k]}"></i>${NAME[k]} ${Math.round(r.m[k]*100)}%</span>`).join('');
+  $('rateH').textContent=`${pc(cs,0)} of investors' money goes on a card, after the smallest card investment and the card cap. Card fees come to ${pc(r.cost)} of everything raised.`;
+  const sh=BANDS.reduce((a,b)=>a+b[2],0);
+  $('bS').textContent=sh+'%'+(Math.abs(sh-100)<.01?'':' (scaled)');$('bF').textContent=pc(Y.feesBank/(p.total||1))+' average';
+  $('now').textContent=`Now showing: ${when==='later'?'charged 3 days before cooling-off ends':'charged when they invest'} · minimum fee ${p.mf?pc(p.mf/100):'none'} · smallest card investment ${p.mn?rm(p.mn):'none'} · set-up fee ${rm(p.su)} · provider ${gw}${ewal==='on'?' · e-wallets allowed':''}`;
+  const failTxt=C.fail.lostF?`card fees lost on refunds: ${rm(-C.fail.lostF)}`:'no card fees, nothing was charged';
+  const yk=v=>Math.round(v/1000)===0?'RM0':(v>0?'+':'')+rmK(v);
+  const cWin=C.win.net-C.F, cFail=C.fail.net, cYr=-Y.cost;
+  const dd=(v,b,fmt,ov)=>Math.round(v)===Math.round(b)?'':`<div class="d ${v<b?'w':'g'}">${v<b?'▼':'▲'} <b>${fmt(Math.abs(v-b))}</b><span class="x"> ${v<b?'less':'more'} kept</span></div><div class="o">than the overview's ${ov}</div>`;
+  const yFees=-(Y.L.card+Y.L.lost+Y.L.fixed), wFees=-C.win.card, fFees=-C.fail.lostF, wCost=C.F-C.win.net;
+  const rmM2=v=>'RM'+(Math.abs(v)/1e6).toFixed(2)+'m';
+  const sm=v=>Math.abs(v)<1e5?rm(v):rmK(v);
+  const two=(a,al,b,bl,c)=>`<div class="two2"><div><div class="v">${a}</div><div class="u">${al}</div></div><div><div class="v v2">${b}</div><div class="u">${bl}</div></div></div><div class="nc">${c}</div>`;
+  const yPct=pc(Y.L.fees?yFees/Y.L.fees:0,1), wPct=pc(C.F?wFees/C.F:0,1);
+  if(BASE.yp===undefined){BASE.yp=Y.L.fees?yFees/Y.L.fees:0;BASE.wp=C.F?wFees/C.F:0}
+  const was=(v,b)=>Math.abs(v-b)<.0005?'':` <span class="was">(was ${pc(b,1)})</span>`;
+  const col=(lab,keep,wo,cost,pctLine,rows)=>`<div class="kpi"><div class="lab">${lab}</div>
+    <div class="hk"><span class="hl">We keep</span><span class="hv">${keep}</span></div><div class="hwo">without cards ${wo}</div>
+    <div class="ncb">${cost}</div><div class="hp">${pctLine}</div>
+    <details class="brk"${window.BRK?' open':''}><summary>Breakdown</summary><table class="st">${rows.map(([k,v,c])=>`<tr class="${c||''}"><td>${k}</td><td class="r">${v}</td></tr>`).join('')}<tr class="keep"><td>= We keep</td><td class="r">${keep}</td></tr></table></details></div>`;
+  const nc=(c)=>c>=0?`Cards cost us <b>${rm(c)}</b> net`:`Cards earn us <b>${rm(-c)}</b> net`;
+  $('kpis').innerHTML=
+    col('Year 2027 · all campaigns',rm(Y.L.net),rm(Y.feesBank),nc(Y.cost),`Card fees take <b>${yPct}</b> of success fees${was(Y.L.fees?yFees/Y.L.fees:0,BASE.yp)}`,[
+      ['Success fees',rm(Y.L.fees)],['+ Set-up fees',rm(Y.L.setup)],['− Card fees',rm(yFees),'ck'],[`− <a href="#" class="chg" data-go="staffNote">Staff time ⓘ</a>`,rm(-Y.L.ops)]])
+   +col(`Example campaign closes · ${rmM(p.size)} at ${pc(p.fee,1)}`,rm(C.win.net),rm(C.F),nc(wCost),`Card fees take <b>${wPct}</b> of the success fee${was(C.F?wFees/C.F:0,BASE.wp)}`,[
+      ['Success fee',rm(C.F)],['+ Set-up fee',rm(p.su)],['− Card fees',rm(wFees),'ck'],[`− <a href="#" class="chg" data-go="staffNote">Staff time ⓘ</a>`,rm(p.ad)]])
+   +col(`Same campaign fails · ${rmM(p.size*p.cf)} pledged`,(C.fail.net<0?'−':'')+rm(C.fail.net),'RM0',C.fail.net>=0?'Charged nobody: no card fees':nc(-C.fail.net),C.fail.lostF?`Card fees lost on refunds <b>${rm(-C.fail.lostF)}</b>`:'Card fees: <b>none</b>',[
+      ['Success fee','RM0'],['+ Set-up fee',rm(p.su)],['− Card fees',rm(-C.fail.lostF||0),'ck'],[`− <a href="#" class="chg" data-go="staffNote">Staff time ⓘ</a>`,rm(p.ad)]]);
+  document.querySelectorAll('#kpis details.brk').forEach(d=>d.ontoggle=()=>{if(window.BRK!==d.open){window.BRK=d.open;document.querySelectorAll('#kpis details.brk').forEach(x=>{if(x.open!==d.open)x.open=d.open})}});
+  {const G=GW[p.gw],cs1=1-rates(p).m.bank,sl=['cr','db','fx'].reduce((a,k)=>a+ +$(k).value,0)+(ewal==='on'?+$('ew').value:0);
+   const T=[[rmM(p.total),`raised in 2027 (${Y.n} campaigns)`],
+    [pc(p.total?Y.feesBank/p.total:0,2),'average success fee'],
+    [$('rf').value+'%',`of total raised is refunded (${rmM(p.rf)})`+(when==='later'?' · no cost while rule 1 is on':'')],
+    [sl+'%','of money paid by card, where cards are allowed'],
+    [G.db===G.cr?(G.cr*100).toFixed(2)+'%':(G.db*100).toFixed(2)+'–'+(G.cr*100).toFixed(2)+'%','card fee'],
+    [pc(p.op,0),'of issuers offer cards']];
+   $('aRf').closest('.at').classList.toggle('dim',when==='later');
+   T.forEach(([v,t],i)=>{$('bv'+i).textContent=v;$('bt'+i).textContent=t});
+   const act=document.activeElement;
+   for(const el of document.querySelectorAll('#basis input[data-src]'))if(el!==act)el.value=$(el.dataset.src).value;
+   if(act!==$('aFee'))$('aFee').value=(p.total?Y.feesBank/p.total*100:5).toFixed(2);
+   if(act!==$('aCard'))$('aCard').value=sl;
+   document.querySelectorAll('#aGw button').forEach(b=>b.classList.toggle('on',b.dataset.v===p.gw));
+   $('bmini').innerHTML=`Based on ${rmM(p.total)} raised · ${pc(p.total?Y.feesBank/p.total:0,2)} avg fee · ${$('rf').value}% refunded · ${sl}% by card · ${p.gw} ${(G.db*100).toFixed(2)}–${(G.cr*100).toFixed(2)}%`;}
+  $('why').innerHTML=`<li><b>Year:</b> card fees <b>${rmK(yFees)}</b>; net cost of cards ${rmK(Y.cost)} after set-up fees; online banking only ${rmM2(Y.feesBank)}.</li><li><b>Year:</b> cards pay for themselves if they bring in <b>${rmK(Y.be)}</b> more investment, ${pc(p.total?Y.be/p.total:0,1)} on top of ${rmM(p.total)}.</li>
+    <li><b>Closes:</b> card fees <b>${rm(-C.win.card)}</b> + staff time ${rm(p.ad)}${p.su?` − set-up fee ${rm(p.su)}`:''}. We keep ${rm(C.win.net)} of ${rm(C.F)}.</li>
+    <li><b>Fails:</b> ${p.su?`set-up fee ${rm(p.su)} − `:''}staff time ${rm(p.ad)}${C.fail.lostF?` − card fees lost on refunds <b>${rm(-C.fail.lostF)}</b>`:'. No card fees: nothing was charged'}.</li>`;
+  const f=v=>Math.round(v)===0?'–':rmS(v);
+  const row=(l,a,b,c,t)=>`<tr${t?' class="tot"':''}><td>${l}</td><td class="r">${a}</td><td class="r">${b}</td><td class="r">${c}</td></tr>`;
+  $('cTable').innerHTML=`<tr><th></th><th class="r">Online banking only</th><th class="r">Cards, closes</th><th class="r">Cards, fails</th></tr>`
+   +row(`Success fee (${pc(p.fee)})`,rm(C.F),rm(C.F),'–')
+   +row('Set-up fee from the issuer','–',f(C.win.setup),f(C.fail.setup))
+   +row('Card fees','–',f(C.win.card),'–')
+   +row('Card fees lost on refunds','–','–',f(C.fail.lostF))
+   +row('Our staff time','–',f(C.win.ops),f(C.fail.ops))
+   +row('Our fee income',rm(C.F),rmS(C.win.net),rmS(C.fail.net),1);
+  const L=Y.L,prow=(l,a,b,t)=>`<tr${t?' class="tot"':''}><td>${l}</td><td class="r">${a}</td><td class="r">${b}</td></tr>`;
+  $('pTable').innerHTML=`<tr><th></th><th class="r">Online banking only</th><th class="r">With cards</th></tr>`
+   +prow('Success fees',rm(Y.feesBank),rm(L.fees))
+   +prow(`Set-up fees (${Y.nCards} campaigns)`,'–',f(L.setup))
+   +prow('Card fees','–',f(L.card))
+   +prow('Card fees lost on refunds','–',f(L.lost))
+   +prow('Our staff time','–',f(L.ops))
+   +prow(`${gw}'s own set-up fee`,'–',f(L.fixed))
+   +prow('Our fee income',rm(Y.feesBank),rm(L.net),1)
+   +prow('Extra cost of cards','',rmK(Y.cost));
+  let pv=`<tr><th>Provider</th><th class="r">Extra cost a year</th></tr>`;
+  for(const g of ['CHIP','ADAPTIS','Billplz']){const q=platform({...p,gw:g});pv+=`<tr class="${g===gw?'sel':''}"><td>${g}</td><td class="r">${rmK(q.cost)}</td></tr>`}
+  $('pProv').innerHTML=pv;
+}
+document.querySelectorAll('input[type=range]').forEach(e=>e.value=e.defaultValue);document.querySelectorAll('.tg input').forEach(e=>e.checked=true);['cr','db','fx','ew'].forEach(k=>$(k).value=PRESET.typical[k]);
+const DEF={inp:[...document.querySelectorAll('input[type=range]')].map(e=>[e.id,e.value]),bands:BANDS.map(b=>[...b]),seg:[...document.querySelectorAll('.seg button.on')]};
+let BASE=null;
+$('reset').onclick=()=>{document.querySelectorAll('.tg input').forEach(e=>e.checked=true);DEF.inp.forEach(([id,v])=>$(id).value=v);DEF.bands.forEach((b,i)=>BANDS[i]=[...b]);DEF.seg.forEach(b=>b.click());bandsTable();draw()};
+const HD=document.querySelector('.hd'),HD0=HD.getBoundingClientRect().top+scrollY;addEventListener('scroll',()=>HD.classList.toggle('c',scrollY>HD0+40),{passive:true});
+document.addEventListener('click',e=>{const a=e.target.closest('a.chg');if(a){e.preventDefault();const t=$(a.dataset.go);if(t.tagName==='DETAILS')t.open=true;const d=t.closest('details');if(d)d.open=true;const y=t.closest('.ctl,details,.seg').getBoundingClientRect().top+scrollY-HD.offsetHeight-20;scrollTo(0,y);requestAnimationFrame(()=>{const r=t.closest('.ctl,details,.seg').getBoundingClientRect().top;scrollBy(0,r-HD.offsetHeight-20)})}});
+document.querySelectorAll('#basis input[data-src]').forEach(el=>el.oninput=()=>{$(el.dataset.src).value=el.value;draw()});
+$('aFee').oninput=()=>{const p=P(),Y=platform(p),cur=p.total?Y.feesBank/p.total*100:0,d=+$('aFee').value-cur;BANDS.forEach(b=>b[3]=Math.max(.5,Math.round((b[3]+d)*100)/100));bandsTable();draw()};
+$('aCard').oninput=()=>{const ks=['cr','db','fx'].concat(ewal==='on'?['ew']:[]),sum=ks.reduce((a,k)=>a+ +$(k).value,0),t=+$('aCard').value;ks.forEach(k=>$(k).value=sum?Math.round(+$(k).value*t/sum):(k==='cr'?t:0));document.querySelectorAll('#preset button').forEach(b=>b.classList.remove('on'));draw()};
+document.querySelectorAll('#aGw button').forEach(b=>b.onclick=()=>document.querySelector(`#gw button[data-v="${b.dataset.v}"]`).click());
+addEventListener('pageshow',e=>{if(e.persisted)$('reset').click()});
+bandsTable();draw();
+</script>
+</body>
+</html>
