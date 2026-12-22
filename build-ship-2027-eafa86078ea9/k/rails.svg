@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" fill="none">
+  <path d="M16 150H384M16 174H384" stroke="#9f9f9f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32 150V174M56 150V174M80 150V174M104 150V174M128 150V174M152 150V174M176 150V174M200 150V174M224 150V174M248 150V174M272 150V174M296 150V174M320 150V174M344 150V174M368 150V174" stroke="#9f9f9f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="64" y="110" width="112" height="40" rx="4" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+  <rect x="224" y="110" width="112" height="40" rx="4" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+  <path d="M176 130H224" stroke="#0A994A" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 8"/>
+</svg>
