@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One line, switched on</title>
+<meta name="claude:search" content="An animated explainer of a proposed way to ship software, told with moving dots on a deep green stage. Today's changes climb three steps and get left behind; in the idea, every change takes a short loop through its own test copy and joins one line that is the live product, switched off until launch. Plays by itself, with Back and Next. Like a motion-graphics explainer of trunk-based development and feature switches.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#00391e;--ink:#f4faf6;--mute:#b4cbbe;--k:#5fe0a0;--m:#ffb08f;--pl:#e9f2ff;--al:#ffd84d;--bad:#ff7d7d;--line:#3d7758}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+main{min-height:100%;display:grid;align-content:start;gap:10px;padding:22px max(5vw,18px) 110px;max-width:1360px;margin:auto}
+h1{font:600 clamp(30px,4vw,54px)/1.1 Poppins,Inter,sans-serif;margin:0;text-wrap:balance}
+#sub{color:var(--mute);margin:12px 0 0;min-height:1.5em;font-size:clamp(18px,2vw,22px)}
+.txt{animation:up .5s backwards}@keyframes up{from{opacity:0;transform:translateY(12px)}}
+.key{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:16px;color:var(--mute)}
+.key i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+svg{display:block;width:100%;max-width:680px;max-height:58vh;margin:auto;overflow:visible;font:600 17px Inter,sans-serif}
+text{fill:var(--ink);text-anchor:middle}.m{fill:var(--mute);font-weight:400}.al{fill:var(--al)}
+.sc{opacity:0;transition:opacity .5s}.sc.on{opacity:1;transition-delay:.4s}
+.ln{stroke:var(--ink);stroke-width:7;stroke-linecap:round}
+.plat{stroke:var(--ink);stroke-width:5;stroke-linecap:round}
+.ring{fill:none;stroke:var(--line);stroke-width:2.5}
+.dash{fill:none;stroke:var(--mute);stroke-width:2.5;stroke-dasharray:6 7}
+.box{fill:none;stroke:var(--ink);stroke-width:2;rx:8}
+.p{transition:transform 1s cubic-bezier(.5,0,.15,1),opacity .6s}
+.d{transition:fill .5s,stroke .5s,r .5s;stroke-width:3}
+.gk .d{fill:var(--k);stroke:var(--k)}.gm .d{fill:var(--m);stroke:var(--m)}.gp .d{fill:var(--pl);stroke:var(--pl)}
+.p.dim{opacity:.3}.p.off .d{fill:var(--bg)}.p.hot .d{fill:var(--ink)}.p.gone{opacity:0}.p.bad .d{stroke:var(--bad)}
+.mp{opacity:0;transition:opacity .5s}.mp.on{opacity:1}.mk{transition:opacity .5s}.mk.dk{opacity:.22}
+.mbox{fill:#0a4a2b;stroke:var(--line);stroke-width:2.5;transition:stroke .5s}.mpath{fill:none;stroke:var(--mute);stroke-width:3;stroke-dasharray:7 7;transition:stroke .5s}
+.mdash{fill:none;stroke:var(--mute);stroke-width:2;stroke-dasharray:4 6}.mk.hk .mbox,.mk.hk .mpath{stroke:var(--k)}.mk.hk .t1{fill:var(--k)}
+.mk.bk .mbox{stroke:var(--bad);animation:bk 1.2s ease-in-out infinite}@keyframes bk{50%{stroke-opacity:.3}}
+.trip .h{animation:trip 6.5s ease-in-out infinite!important}.trip2 .h{animation:trip 6.5s ease-in-out -3.25s infinite!important}
+@keyframes trip{0%{transform:translate(0,0);opacity:0}6%{opacity:1}20%{transform:translate(55px,-120px)}35%,60%{transform:translate(270px,-132px)}72%{transform:translate(380px,-120px)}85%{transform:translate(430px,0);opacity:1}95%,100%{transform:translate(430px,0);opacity:0}}
+.retry .h{animation:retry 6s ease-in-out infinite!important}@keyframes retry{0%,24%{transform:translate(0,0)}38%,56%{transform:translate(-83px,8px)}72%,100%{transform:translate(0,0)}}
+.f1,.f2,.f3{opacity:0}.sc.on .f1{animation:f1 6s infinite}.sc.on .f2{animation:f2 6s infinite}.sc.on .f3{animation:f3 6s infinite}
+@keyframes f1{4%,28%{opacity:1}34%,100%{opacity:0}}@keyframes f2{0%,36%{opacity:0}42%,60%{opacity:1}66%,100%{opacity:0}}@keyframes f3{0%,72%{opacity:0}78%,100%{opacity:1}}
+.badbox{fill:none;stroke:var(--bad);stroke-width:3.5}
+.pv{fill:none;stroke:var(--ink);stroke-width:2;opacity:0}
+.hu .h{animation:hu 4.2s ease-in-out infinite}.hd .h{animation:hd 4.2s ease-in-out infinite}
+.hu .pv,.hd .pv{animation:pv 4.2s ease-in-out infinite;animation-delay:inherit}
+@keyframes hu{0%{transform:translate(0,0);opacity:0}6%{opacity:1}18%{transform:translate(12px,-78px)}58%{transform:translate(46px,-78px)}72%{transform:translate(58px,0);opacity:1}86%,100%{transform:translate(58px,0);opacity:0}}
+@keyframes hd{0%{transform:translate(0,0);opacity:0}6%{opacity:1}18%{transform:translate(12px,78px)}58%{transform:translate(46px,78px)}72%{transform:translate(58px,0);opacity:1}86%,100%{transform:translate(58px,0);opacity:0}}
+@keyframes pv{0%,16%{opacity:0}22%,56%{opacity:1}62%,100%{opacity:0}}
+.big .h{animation:bg 5s ease-in-out infinite}.big .pv{animation:pv 5s ease-in-out infinite}
+@keyframes bg{0%{transform:translate(0,0)}20%{transform:translate(29px,-107px)}62%{transform:translate(114px,-107px)}82%,100%{transform:translate(143px,0)}}
+.ca .h{animation:ca 5s ease-in-out infinite}.cb .h{animation:cb 5s ease-in-out infinite}
+@keyframes ca{0%{transform:translate(0,-150px)}30%,100%{transform:translate(-14px,0)}}
+@keyframes cb{0%,40%{transform:translate(0,150px)}75%,100%{transform:translate(14px,0)}}
+.pulse{fill:none;stroke:var(--al);stroke-width:3;transform-box:fill-box;transform-origin:center;animation:pl 1.6s ease-out infinite}
+@keyframes pl{from{transform:scale(.6);opacity:1}to{transform:scale(2.2);opacity:0}}
+.wave{fill:none;stroke:var(--k);stroke-width:3;transform-box:fill-box;transform-origin:center;animation:wv 2.6s ease-out infinite}
+@keyframes wv{from{transform:scale(.3);opacity:.9}to{transform:scale(1);opacity:0}}
+.wave.w2{animation-delay:1.3s}
+.fall .h{animation:fl 3s ease-in infinite}@keyframes fl{0%,40%{transform:translate(0,-60px);opacity:1}80%,100%{transform:translate(10px,0);opacity:.5}}
+.flag .d{fill:var(--al);stroke:var(--al)}
+.beam{fill:var(--al);opacity:.22;animation:bm 3.2s linear infinite}@keyframes bm{from{transform:translateX(20px)}to{transform:translateX(600px)}}
+#strip{opacity:0;transition:opacity .5s}#strip.on{opacity:1}
+.cell{fill:#0a4a2b;stroke:var(--line);stroke-width:1.5;transition:fill .5s,stroke .5s}.cell.hl{fill:#5fe0a055;stroke:var(--k);stroke-width:2.5}
+#who{display:inline-block;margin-top:14px;font-size:15px;color:var(--bg);background:var(--k);border-radius:999px;padding:4px 14px;font-weight:600}#who:empty{display:none}
+.part{font-size:13px;color:var(--mute);padding:0 4px}
+.pill{fill:none;stroke:var(--ink);stroke-width:2.5}
+nav{position:fixed;inset:auto 0 0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;padding:12px;background:linear-gradient(transparent,var(--bg) 35%)}
+button{font:600 17px/1.2 Inter,sans-serif;color:var(--ink);cursor:pointer;min-height:48px;border:1px solid var(--line);border-radius:8px;background:#0a4a2b;padding:0 18px}
+button:disabled{opacity:.35;cursor:default}button:hover:not(:disabled){background:#0f5c36}
+#play{border-color:var(--k)}
+:focus-visible{outline:3px solid var(--k);outline-offset:3px}
+.pips{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;align-items:center;padding:0 6px}
+.pips button{width:11px;height:11px;min-height:0;padding:0;border-radius:50%;background:var(--line);border:0}
+.pips button[aria-current=true]{background:var(--k);width:26px;border-radius:6px}
+.bar{position:fixed;left:0;bottom:0;height:3px;background:var(--k);width:0}
+@media(min-width:900px){main{grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:56px;align-content:center;align-items:center}svg{max-height:76vh}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.pv{opacity:1}}
+</style></head><body>
+<main>
+<div>
+<div class="txt" id="txt"><h1 id="h">Today: every change climbs three steps</h1><p id="sub"></p><span id="who"></span></div>
+<div class="key"><span><i style="background:var(--k)"></i>a KPC change</span><span><i style="background:var(--m)"></i>a MYOB change</span><span><i style="background:var(--pl)"></i>Platform or Design</span></div>
+</div>
+<svg viewBox="0 0 640 600" role="img" aria-labelledby="cap"><title id="cap">Dots are changes to the product. They regroup at each step to show how work reaches customers.</title>
+<g class="sc"><!-- 0 ladder -->
+<path class="plat" d="M40 480H280M220 340H460M380 200H620"/>
+<path class="dash" d="M250 470C270 420 280 390 300 350M430 330C450 280 460 250 480 210"/>
+<text x="160" y="520">staging</text><text x="380" y="380">UAT</text><text x="560" y="240">production</text>
+<text x="300" y="425" class="m" style="text-anchor:start">copied by hand</text><text x="480" y="285" class="m" style="text-anchor:start">copied by hand</text>
+<text x="130" y="590" class="m">left behind</text></g>
+<g class="sc"><!-- 1 three products -->
+<circle class="ring" cx="165" cy="200" r="120"/><circle class="ring" cx="475" cy="200" r="120"/><circle class="ring" cx="320" cy="455" r="120"/>
+<text x="165" y="62">staging</text><text x="475" y="62">UAT</text><text x="320" y="597">production</text>
+<text x="320" y="210" class="m">different</text><text x="320" y="232" class="m">in each</text></g>
+<g class="sc"><!-- 2 one line -->
+<path class="ln" d="M30 300H610"/><text x="320" y="360">one line of code: main</text><text x="320" y="390" class="m">no staging or UAT copies</text></g>
+<g class="sc"><!-- 3 one loop -->
+<path class="ln" d="M30 300H610"/><path class="dash" d="M220 300C240 300 240 150 290 150H380C420 150 410 300 420 300"/>
+<text x="335" y="70">its own test copy</text><text x="335" y="94" class="m">QA tests it here</text>
+<text x="190" y="345" class="m">leaves</text><text x="450" y="345" class="m">joins</text><text x="320" y="420" class="m">a day or two</text></g>
+<g class="sc"><!-- 4 both pods -->
+<path class="ln" d="M30 300H610"/><text x="40" y="190" style="text-anchor:start" fill="var(--k)">KPC</text><text x="40" y="425" style="text-anchor:start">MYOB</text></g>
+<g class="sc"><!-- 5 clash -->
+<path class="ln" d="M30 300H610"/><circle class="pulse" cx="320" cy="300" r="34"/>
+<rect x="250" y="40" width="140" height="44" rx="22" fill="var(--al)"/><text x="320" y="69" style="fill:#3a2a00">AI warning</text>
+<text x="320" y="110" class="m">same code, two pods</text><text x="320" y="520" class="m">first one joins, the other adjusts</text></g>
+<g class="sc"><!-- 6 off -->
+<path class="ln" d="M30 300H610"/><path class="dash" d="M235 270V250H410V270M235 330V350H410V330"/>
+<text x="322" y="230">one Feature, unfinished</text>
+<rect x="290" y="390" width="64" height="34" rx="17" fill="none" stroke="var(--ink)" stroke-width="2.5"/><circle cx="307" cy="407" r="11" fill="var(--mute)"/>
+<text x="322" y="460">switch off</text><text x="322" y="486" class="m">customers can't see it</text></g>
+<g class="sc"><!-- 7 two places -->
+<circle r="7" fill="var(--ink)"><animateMotion dur="3.6s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.7;1" calcMode="linear" path="M120 220H320C320 300 175 300 175 385"/></circle>
+<circle r="7" fill="var(--ink)"><animateMotion dur="3.6s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.7;1" calcMode="linear" path="M120 220H320C320 300 465 300 465 385"/></circle>
+<text x="320" y="318" style="font-size:15px">same code,</text><text x="320" y="340" style="font-size:15px">same moment</text>
+<text x="320" y="585" class="m" style="font-size:15px">nobody copies anything between them</text></g>
+<g class="sc"><!-- 8 on --><circle class="wave" cx="465" cy="460" r="200"/><circle class="wave w2" cx="465" cy="460" r="200"/></g>
+<g class="sc"><!-- 8 two weeks -->
+<path class="ln" d="M30 300H610"/><g id="ticks"></g></g>
+<g class="sc"><!-- T1 planning -->
+<rect x="55" y="215" width="250" height="175" rx="16" class="ring"/><rect x="335" y="215" width="250" height="175" rx="16" class="ring"/>
+<text x="180" y="205" fill="var(--k)">KPC sprint</text><text x="460" y="205" style="fill:var(--m)">MYOB sprint</text>
+<text x="130" y="372" class="m" style="font-size:13px">Express emails</text><text x="235" y="372" class="m" style="font-size:13px">SAFE offers</text>
+<text x="410" y="372" class="m" style="font-size:13px">Dividends</text><text x="515" y="372" class="m" style="font-size:13px">Shareholder news</text>
+<text x="320" y="520" class="m">Platform · Design</text>
+<text x="320" y="570" class="m" style="font-size:15px">each Feature gets a switch and a "used if" measure</text></g>
+<g class="sc"><!-- T2 monday -->
+<text x="115" y="168" fill="var(--k)" style="font-size:15px">KPC cards</text><text x="525" y="168" style="fill:var(--m);font-size:15px">MYOB cards</text>
+<rect class="mbox" x="25" y="180" width="180" height="56" rx="10"/><rect class="mbox" x="25" y="260" width="180" height="56" rx="10"/><rect class="mbox" x="25" y="340" width="180" height="56" rx="10"/>
+<rect class="mbox" x="435" y="180" width="180" height="56" rx="10"/><rect class="mbox" x="435" y="260" width="180" height="56" rx="10"/><rect class="mbox" x="435" y="340" width="180" height="56" rx="10"/>
+<g style="font-size:14px"><text x="68" y="213" style="text-anchor:start">SAFE invites</text><text x="68" y="293" style="text-anchor:start">Investing wallet</text><text x="68" y="373" style="text-anchor:start">Express emails</text>
+<text x="478" y="213" style="text-anchor:start">Dividends</text><text x="478" y="293" style="text-anchor:start">Vouchers</text><text x="478" y="373" style="text-anchor:start">Shareholder news</text></g>
+<rect x="245" y="228" width="150" height="54" rx="10" fill="#0a4a2b" stroke="var(--al)" stroke-width="3"/><text x="320" y="252" class="al" style="font-size:14px">touches</text><text x="320" y="272" class="al" style="font-size:14px">wallet code</text>
+<path d="M205 288L245 262M435 208L395 248" stroke="var(--al)" stroke-width="3"/>
+<rect x="245" y="345" width="150" height="54" rx="10" fill="#0a4a2b" stroke="var(--pl)" stroke-width="2" stroke-dasharray="5 5"/><text x="320" y="369" style="font-size:14px">needs</text><text x="320" y="389" style="font-size:14px">email queue</text>
+<path d="M205 368H245" stroke="var(--pl)" stroke-width="2.5" stroke-dasharray="5 5"/>
+<rect x="45" y="440" width="550" height="104" rx="14" fill="#0a4a2b" stroke="var(--k)" stroke-width="2.5"/>
+<text x="320" y="470" fill="var(--k)" style="font-size:15px">agreed in 30 minutes</text>
+<text x="320" y="498" style="font-size:15px">Dividends goes first, Investing wallet adjusts after</text>
+<text x="320" y="524" class="m" style="font-size:14px">Express emails waits until the email queue is live</text></g>
+<g class="sc"><!-- T3 every day: map only --></g>
+<g class="sc"><!-- T3 ai sweep -->
+<path class="ln" d="M30 420H610"/><text x="40" y="452" class="m" style="text-anchor:start;font-size:13px">main</text><rect class="beam" x="-12" y="300" width="24" height="240"/>
+<path d="M270 360L245 480" stroke="var(--al)" stroke-width="2.5" stroke-dasharray="6 6"/>
+<text x="245" y="535" class="al" style="font-size:14px">same code, two pods</text><text x="520" y="318" class="al" style="font-size:14px">branch 3 days old</text>
+<text x="40" y="326" fill="var(--k)" style="text-anchor:start;font-size:13px">KPC work in progress</text><text x="40" y="468" style="text-anchor:start;font-size:13px;fill:var(--m)">MYOB work in progress</text><text x="320" y="590" class="m" style="font-size:15px">people talk only when something is flagged</text></g>
+<g class="sc"><!-- T5 UAT: map --></g>
+<g class="sc"><!-- T6 staff --><text x="540" y="398" style="font-size:13px">BD ✓  Ops ✓  CS ✓</text></g>
+<g class="sc"><!-- T7 launch --><circle class="wave" cx="465" cy="475" r="170"/><circle class="wave w2" cx="465" cy="475" r="170"/></g>
+<g class="sc"><!-- T8 sprint end -->
+<path class="ln" d="M30 420H610"/><path d="M440 290V540" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 6"/>
+<text x="440" y="278">sprint ends</text><text x="530" y="380" class="m" style="font-size:14px">next sprint</text>
+<text x="530" y="470" class="m" style="font-size:14px">SAFE offers:</text><text x="530" y="490" class="m" style="font-size:14px">in production, off</text>
+<text x="230" y="470" class="m" style="font-size:14px">demo what went live</text></g>
+<g class="sc"><!-- T9 after -->
+<path class="ln" d="M30 420H610"/><rect x="262" y="320" width="116" height="36" rx="18" fill="var(--k)"/><text x="320" y="344" style="fill:var(--bg)">used? ✓</text>
+<rect x="288" y="480" width="64" height="34" rx="17" fill="none" stroke="var(--mute)" stroke-width="2" stroke-dasharray="4 4"/><path d="M282 474L358 520" stroke="var(--mute)" stroke-width="2.5"/>
+<text x="320" y="550" class="m" style="font-size:15px">switch removed, old code tidied</text></g>
+<g class="sc"><!-- J1 --></g><g class="sc"><!-- J2 --></g><g class="sc"><!-- J3 --></g><g class="sc"><!-- J4 --></g><g class="sc"><!-- J5 --></g><g class="sc"><!-- J6 --></g>
+<g class="sc"><!-- J7 --><circle class="wave" cx="465" cy="475" r="170"/><circle class="wave w2" cx="465" cy="475" r="170"/></g>
+<g class="sc"><!-- E1 --><rect class="badbox f1" x="284" y="160" width="192" height="100" rx="14"/>
+<text class="f1" x="380" y="294" style="fill:var(--bad);font-size:15px">✗ AI tester found a problem</text>
+<text class="f2" x="225" y="238" style="font-size:14px">fixed on the same branch</text>
+<text class="f3" x="380" y="294" fill="var(--k)" style="font-size:15px">✓ passes, now it can join</text></g>
+<g class="sc"><!-- E2 --></g>
+<g class="mp" id="two">
+<path class="ln" d="M30 220H610"/><text x="40" y="196" class="m" style="text-anchor:start;font-size:15px">main</text>
+<path class="mdash" d="M320 226C320 300 175 300 175 380M320 226C320 300 465 300 465 380"/>
+<rect class="mbox" x="50" y="380" width="250" height="165" rx="14"/><text x="175" y="414" style="font-size:17px">pre-production</text><text x="175" y="436" class="m" style="font-size:13px">for testing</text>
+<text x="175" y="505" style="font-size:14px">test data</text><text x="175" y="528" fill="var(--k)" style="font-size:14px">switch ON for testers</text>
+<rect class="mbox" x="340" y="380" width="250" height="165" rx="14" id="pdbox"/><text x="465" y="414" style="font-size:17px">production</text><text x="465" y="436" class="m" style="font-size:13px">for customers</text>
+<text x="465" y="505" style="font-size:14px">real customers</text><text id="twop" x="465" y="528" style="font-size:14px"></text>
+</g>
+<g class="mp" id="map">
+<path class="ln" d="M30 330H610"/><text x="40" y="364" class="m" style="text-anchor:start;font-size:14px">main · the one line of code</text>
+<g class="mk" data-k="br"><path class="mpath" d="M110 330C138 330 132 210 165 210H290"/><text class="t1" x="215" y="192" style="font-size:14px">branch</text><text id="bsub" x="225" y="238" class="m" style="font-size:13px"></text></g>
+<g class="mk" data-k="tc"><rect class="mbox" x="290" y="166" width="180" height="88" rx="12"/><text class="t1" x="380" y="157" style="font-size:14px">test copy</text><text id="tcs" x="380" y="242" class="m" style="font-size:13px"></text></g>
+<g class="mk" data-k="jn"><path class="mpath" d="M470 210H488C522 210 512 330 545 330"/><text id="jns" x="565" y="270" class="m" style="font-size:13px"></text></g>
+<g class="mk" data-k="pp"><path class="mdash" d="M240 334V420"/><rect class="mbox" x="60" y="420" width="230" height="110" rx="12"/><text class="t1" x="175" y="447" style="font-size:15px">pre-production</text><text id="pps" x="175" y="516" class="m" style="font-size:13px"></text></g>
+<g class="mk" data-k="pd"><path class="mdash" d="M465 334V420"/><rect class="mbox" x="330" y="420" width="270" height="110" rx="12"/><text class="t1" x="465" y="447" style="font-size:15px">production</text><text id="pds" x="465" y="516" class="m" style="font-size:13px"></text></g>
+</g>
+<g id="strip"></g>
+<g id="dots"></g>
+</svg>
+</main>
+<nav><button id="prev" type="button">Back</button><button id="play" type="button">Pause</button><div class="pips" id="pips"></div><button id="next" type="button">Next</button></nav>
+<div class="bar" id="bar"></div>
+<script>
+{
+const $=i=>document.getElementById(i),N=24;const dur=s=>Math.max(6500,3000+(s.h.length+s.s.length)*38);
+const grp=i=>i<10?'k':i<20?'m':'p';
+const mix=i=>(i*7)%24;
+const heap=(cx,by,k,per=6,gap=24)=>[cx+((k%per)-(per-1)/2)*gap,by-14-(k/per|0)*gap];
+const sun=(cx,cy,k)=>{const a=k*2.4,r=18*Math.sqrt(k+.5);return[cx+r*Math.cos(a),cy+r*Math.sin(a)]};
+const onLine=(i,x0=50,x1=590,y=300)=>[x0+mix(i)*(x1-x0)/23,y];
+const sh=(i,y)=>{let[x]=onLine(i,30,610);if(x>220&&x<430)x+=x<322?-150:150;return[x,y]};
+const ang=(a,r=150)=>[320+r*Math.cos(a*Math.PI/180),380+r*Math.sin(a*Math.PI/180)];
+const bgd=i=>[40+mix(i)*570/23,330,.55,'dim'];
+const ppp=k=>[175+(k-1.5)*32,482],pdp=k=>[465+(k-1.5)*32,482];
+const FP=[10,11,12,13],FQ=[14,15,16,17],JP=[10,12,13,15],JQ=[11,14,16,17];
+const feat=(i,c)=>FP.includes(i)?[...ppp(FP.indexOf(i)),1.2,'']:FQ.includes(i)?[...pdp(FQ.indexOf(i)),1.2,c]:bgd(i);
+const jf=(i,c)=>JP.includes(i)?[...ppp(JP.indexOf(i)),1.2,'']:JQ.includes(i)?[...pdp(JQ.indexOf(i)),1.2,c]:bgd(i);
+const OTH=[...Array(24).keys()].filter(i=>i<5||i>9);
+const S=[
+ {h:'Today: every change climbs three steps',s:'Each step is copied by hand. Some work gets left behind.',p:i=>{const j=mix(i);return j<13?[...heap(160,480,j,7),1,'']:j<19?[...heap(340,340,j-13,6),1,'']:j<22?[...heap(500,200,j-19,3),1,'']:[90+(j-22)*60,560,1,'dim fall']}},
+ {h:'So we end up with three different products',s:'What passed in UAT is not quite what reaches production.',p:i=>{const j=mix(i);return j<10?[...sun(165,200,j),1,'']:j<17?[...sun(475,200,j-10),1,'']:[...sun(320,455,j-17),1,'']}},
+ {h:'The idea: one line of code for everything',s:'Every change from every pod joins the same line, called main.',p:i=>[...onLine(i),.85,'']},
+ {h:'Each change gets its own test copy',s:'QA checks the change there, then it joins the line. UAT comes later, on the whole Feature.',p:i=>i===0?[220,300,1.4,'big']:[...onLine(i),.7,'dim']},
+ {h:'Both pods add small changes every day',s:'Each one is a short loop with its own test copy.',p:i=>{const L={0:[110,'hu'],1:[350,'hu'],10:[220,'hd'],11:[470,'hd']};return L[i]?[L[i][0],300,1,L[i][1]]:[...onLine(i),.7,'']}},
+ {h:'Same code? AI warns both pods that morning',s:'They agree who goes first. A few lines to adjust, the same day.',p:i=>i===0?[320,300,1.3,'ca']:i===10?[320,300,1.3,'cb']:[...onLine(i),.7,'dim']},
+ {h:'Unfinished work joins main, switched off',s:'Customers can’t see it yet. Nothing waits in a queue, nothing gets copied.',p:i=>i<5?[255+i*34,300,1.2,'off']:[...onLine(i<15?i:i,30,610).map((v,k)=>k?v:(v>220&&v<430?v+(v<322?-150:150):v)),.8,'']},
+ {h:'One line, two places',s:'Like one recipe cooked in a test kitchen and in the restaurant. Every change reaches both at the same moment. Only the data and the switches differ.',two:'switch OFF until launch',p:i=>i<4?[175+(i-1.5)*32,465,1.2,'']:i<8?[465+(i-5.5)*32,465,1.2,'off']:[...onLine(i,40,600,220),.7,'']},
+ {h:'Launch is flipping the switch',s:'After UAT on pre-production, the PM switches it on in production. Staff first, then customers. Nothing is copied.',two:'switch ON for everyone',p:i=>i<4?[175+(i-1.5)*32,465,1.2,'']:i<8?[465+(i-5.5)*32,465,1.2,'']:[...onLine(i,40,600,220),.7,'']},
+ {h:'Two weeks: meet on Mondays, join every day',s:'The sprint stays as a plan. Launch can be any day.',p:i=>{const L={0:[110,'hu'],1:[350,'hu'],10:[220,'hd'],11:[470,'hd']};return L[i]?[L[i][0],300,1,L[i][1]]:[...onLine(i),.7,'']}},
+ {h:'Sprint start: each pod picks its Features',s:'Ready Features move into the pod’s sprint list. Nothing is promised as a release date.',w:'PM leads, with the pod · in ClickUp',hl:[0],k:'first Monday of the sprint',p:i=>i<5?[...sun(130,292,i),.9,'']:i<10?[...sun(235,292,i-5),.9,'']:i<15?[...sun(410,292,i-10),.9,'']:i<20?[...sun(515,292,i-15),.9,'']:[i<22?250+(i-20)*30:360+(i-22)*30,480,.9,'']},
+ {h:'Every Monday: agree the order, 30 minutes',s:'Each pod brings its board. Every card says what code it touches and what it needs. Where two cards touch the same code, agree who goes first.',w:'PMs, engineers, QA, Tony, Nicholas',hl:[0,5],k:'every Monday',p:i=>{const r={0:[45,208],1:[45,288],2:[45,368],10:[456,208],11:[456,288],12:[456,368]}[i];return r?[...r,1,'']:[320,300,.5,'gone']}},
+ {h:'Every day: small changes join main',s:'One at a time: a short branch, then its own test copy where the AI tester and QA check it, then it joins main. Main runs in pre-production and production, switched off for customers.',w:'Engineer · AI tester · QA · Tony approves',hl:[0,1,2,3,4,5,6,7,8,9],k:'every day',mp:{t:{tcs:'a new one per change'}},p:i=>i===10?[110,330,1,'trip']:i===0?[110,330,1,'trip2']:bgd(i)},
+ {h:'Every morning: the AI sweep',s:'It reads what joined main yesterday and what branches are still open, in GitHub and ClickUp. It flags clashes, missing pieces, old branches and waiting reviews.',w:'Automatic · lands on each person’s radar',hl:[0,1,2,3,4,5,6,7,8,9],k:'every working day, 8:00',p:i=>[...(i<10?[70+i*50,350]:i<20?[95+(i-10)*50,490]:[150+(i-20)*110,420]),1,(i===4||i===13||i===9)?'flag':'']},
+ {h:'Feature complete: UAT on pre-production',s:'Not on a test copy: UAT needs all the Feature’s pieces together. Pre-production runs the same main code, with the switch on for testers.',w:'QA, then the PM signs in ClickUp',hl:[6],k:'when all its pieces have joined main',mp:{hk:['pp'],t:{pps:'UAT here · PM signs'}},p:i=>feat(i,'off')},
+ {h:'Ready to launch: staff first',s:'BD, Ops and CS tick the launch card. The switch goes on for staff only, in production.',w:'PM, with BD, Ops and CS',hl:[7],k:'after UAT is signed',mp:{hk:['pd'],t:{pds:'staff only · switch on'}},p:i=>feat(i,'hot')},
+ {h:'Launch: the PM flips the switch',s:'Any day, not a release day. Who flipped it and when is recorded. Flip it back in seconds if needed.',w:'The PM decides',hl:[8],k:'any day the PM chooses',mp:{hk:['pd'],t:{pds:'everyone · switch on'}},p:i=>feat(i,'')},
+ {h:'Sprint end: demo, look back, roll on',s:'Show what went live. Unfinished work rolls into the next sprint, already in main, switched off.',w:'The whole pod',hl:[9],k:'last Friday of the sprint',p:i=>i>=5&&i<10?[470+(i-5)*28,420,1.1,'off']:[45+OTH.indexOf(i)*19.6,420,.85,'']},
+ {h:'After launch: is it used? Then tidy up',s:'On its check date the PM compares “used if” with real numbers. The switch is removed within two weeks.',w:'PM checks · engineer removes the switch',hl:[10],k:'about two weeks after launch',p:i=>i>=10&&i<15?[260+(i-10)*30,420,1.2,'']:[...sh(i,420),.8,'dim']},
+ {h:'Follow one change, start to launch',s:'One small piece of the dividends Feature (MYOB): “post dividends to wallets”.',mp:{},p:i=>i===10||i===11?[110,330,1.5,'']:bgd(i)},
+ {h:'1 · Cut a short branch from main',s:'A branch is a private working copy of main. Only this change goes on it, and it lives a day or two. No feature, staging or UAT branch to keep in step.',w:'Engineer',mp:{hk:['br'],t:{bsub:'yours · 1–2 days'}},p:i=>i===10||i===11?[255,210,1.5,'']:bgd(i)},
+ {h:'2 · Push it: its own test copy opens',s:'A temporary copy of the product with just this change and test data. The AI tester clicks through and records a video. QA checks it here.',w:'Automatic, then QA',mp:{hk:['tc'],t:{tcs:'AI tester ✓   QA ✓'}},p:i=>i===10||i===11?[380,198,1.5,'']:bgd(i)},
+ {h:'3 · Approved: it joins main',s:'Tony approves and merges. The branch and the test copy are deleted, so nothing is left to look after.',w:'Tony',mp:{hk:['jn'],dk:['br','tc'],t:{bsub:'deleted',tcs:'deleted',jns:'Tony approves'}},p:i=>i===10||i===11?[545,330,1.5,'']:bgd(i)},
+ {h:'4 · Minutes later it is in production, switched off',s:'Customers can’t see it. Testers can, on pre-production, where the switch is on.',w:'Automatic',mp:{hk:['pp','pd']},p:i=>i===10?[175,482,1.5,'']:i===11?[465,482,1.5,'off']:bgd(i)},
+ {h:'5 · Whole Feature in: UAT on pre-production',s:'The other pieces joined the same way. QA runs the full check on pre-production and the PM signs. This is the one place UAT happens.',w:'QA, then the PM',mp:{hk:['pp'],t:{pps:'UAT · PM signs'}},p:i=>jf(i,'off')},
+ {h:'6 · The PM flips the switch: launched',s:'Staff first, then everyone, on any day the PM picks. No copying, no release night.',w:'PM',mp:{hk:['pd'],t:{pds:'everyone · switch on'}},p:i=>jf(i,'')},
+ {h:'If a test fails, it never reaches main',s:'Example: a KPC change to the SAFE invite email. The problem is found on its test copy, fixed on the same branch, and it joins only when it passes.',w:'Engineer, AI tester, QA',mp:{hk:['br','tc'],t:{tcs:'',bsub:''}},p:i=>i===0?[380,198,1.5,'retry']:JQ.includes(i)?[...pdp(JQ.indexOf(i)),1.2,'dim']:JP.includes(i)?[...ppp(JP.indexOf(i)),1.2,'dim']:bgd(i)},
+ {h:'If something breaks after launch, switch it off',s:'The PM flips it off in seconds: no redeploy, no copying back. The fix is a new small branch, on the same path as every change.',w:'PM, then engineer',mp:{hk:['br'],bk:['pd'],t:{bsub:'the fix · new branch',pds:'switched off in seconds'}},p:i=>i===1?[255,210,1.4,'']:JQ.includes(i)?[...pdp(JQ.indexOf(i)),1.2,'off bad']:JP.includes(i)?[...ppp(JP.indexOf(i)),1.2,'dim']:bgd(i)}
+];
+$('ticks').innerHTML=Array.from({length:10},(_,d)=>{const x=50+d*56;return `<path d="M${x} 312V326" stroke="var(--mute)" stroke-width="2"/><text x="${x}" y="350" class="m" style="font-size:13px">${['Mon','Tue','Wed','Thu','Fri'][d%5]}</text>`+(d%5===0?`<rect x="${x-34}" y="470" width="68" height="28" rx="14" fill="var(--ink)"/><text x="${x}" y="489" style="fill:var(--bg);font-size:13px">Monday</text><path d="M${x} 360V466" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="3 5"/>`:'')}).join('')+'<text x="190" y="555" class="m">week 1</text><text x="470" y="555" class="m">week 2</text>';
+$('dots').innerHTML=Array.from({length:N},(_,i)=>`<g class="p g${grp(i)}"><g class="h" style="animation-delay:-${(i*0.61)%4.2}s"><rect class="pv" x="-17" y="-17" width="34" height="34" rx="7" style="animation-delay:-${(i*0.61)%4.2}s"/><circle class="d" r="9"/></g></g>`).join('');
+const P=[...document.querySelectorAll('.p')],SC=[...document.querySelectorAll('.sc')],bar=$('bar');
+$('pips').innerHTML=S.map((_,i)=>(i===0?'<span class="part">Idea</span>':i===10?'<span class="part">Sprint</span>':i===19?'<span class="part">One change</span>':'')+`<button type="button" aria-label="Scene ${i+1} of ${S.length}"></button>`).join('');
+const pips=[...$('pips').querySelectorAll('button')];
+const DN=['Mon','Tue','Wed','Thu','Fri'];
+function strip(s){const st=$('strip');st.classList.toggle('on',!!s.hl);if(!s.hl)return;st.innerHTML='<text x="168" y="50" class="m" style="font-size:14px">week 1</text><text x="418" y="50" class="m" style="font-size:14px">week 2</text>'+Array.from({length:11},(_,c)=>{const x=45+c*50;return `<rect class="cell${s.hl.includes(c)?' hl':''}" x="${x}" y="62" width="46" height="36" rx="6"/><text x="${x+23}" y="85" style="font-size:12px">${c<10?DN[c%5]:'later'}</text>`}).join('')+`<text x="320" y="122" fill="var(--k)" style="font-size:15px">${s.k}</text>`}
+function mapUpd(s){const mp=s.mp;$('map').classList.toggle('on',!!mp);const m=mp||{};document.querySelectorAll('.mk').forEach(g=>{const k=g.dataset.k;['hk','dk','bk'].forEach(c=>g.classList.toggle(c,(m[c]||[]).includes(k)))});const T={bsub:'1–2 days',tcs:'AI tester · QA',jns:'approved',pps:'testers · switch on',pds:'customers · switch off',...(m.t||{})};for(const k in T)$(k).textContent=T[k]}
+let at=0,timer=null;
+function show(k){
+ at=Math.max(0,Math.min(S.length-1,k));const s=S[at];
+ SC.forEach((g,i)=>g.classList.toggle('on',i===at));
+ P.forEach((g,i)=>{const[x,y,sc,c]=s.p(i);g.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${sc})`;g.setAttribute('class',`p g${grp(i)} ${c}`)});
+ const t=$('txt');t.classList.remove('txt');void t.offsetWidth;t.classList.add('txt');
+ $('h').textContent=s.h;$('sub').textContent=s.s;$('who').textContent=s.w||'';strip(s);mapUpd(s);$('two').classList.toggle('on',!!s.two);if(s.two)$('twop').textContent=s.two;$('twop').setAttribute('fill',s.two&&s.two.includes('ON')?'var(--k)':'var(--ink)');
+ pips.forEach((b,i)=>b.setAttribute('aria-current',i===at));
+ $('prev').disabled=!at;$('next').disabled=at===S.length-1;
+}
+function fill(){const d=dur(S[at]);bar.style.transition='none';bar.style.width='0';void bar.offsetWidth;bar.style.transition=`width ${d}ms linear`;bar.style.width='100%';return d}
+function stop(){clearTimeout(timer);timer=null;bar.style.transition='none';bar.style.width='0';$('play').textContent=at===S.length-1?'Replay':'Play'}
+function tick(){timer=setTimeout(()=>{show(at+1);if(at===S.length-1)stop();else tick()},fill())}
+function play(){if(timer)return stop();if(at===S.length-1)show(0);$('play').textContent='Pause';tick()}
+$('prev').onclick=()=>{stop();show(at-1)};$('next').onclick=()=>{stop();show(at+1)};$('play').onclick=play;
+pips.forEach((b,i)=>b.onclick=()=>{stop();show(i)});
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'){stop();show(at+1)}else if(e.key==='ArrowLeft'){stop();show(at-1)}else if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();play()}});
+show(0);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)play();else stop();
+}
+</script></body></html>
