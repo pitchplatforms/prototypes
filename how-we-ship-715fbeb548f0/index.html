@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>One line, switched on</title>
-<meta name="claude:search" content="An animated explainer of a proposed way to ship software, told with moving dots on a deep green stage. Today's changes climb three steps and get left behind; in the idea, every change takes a short loop through its own test copy and joins one line that is the live product, switched off until launch. Plays by itself, with Back and Next. Like a motion-graphics explainer of trunk-based development and feature switches.">
+<meta name="claude:search" content="An animated explainer of a proposed way to ship software, told with moving dots on a deep green stage. Today's changes climb three steps and get left behind; in the idea, every change takes a short loop through its own test copy and joins one line that is the live product, switched off until launch. A last part follows an urgent fix: switch off, then a new short branch first in line. Plays by itself, with Back and Next. Like a motion-graphics explainer of trunk-based development and feature switches.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#00391e;--ink:#f4faf6;--mute:#b4cbbe;--k:#5fe0a0;--m:#ffb08f;--pl:#e9f2ff;--al:#ffd84d;--bad:#ff7d7d;--line:#3d7758}
@@ -30,6 +30,10 @@ text{fill:var(--ink);text-anchor:middle}.m{fill:var(--mute);font-weight:400}.al{
 .mbox{fill:#0a4a2b;stroke:var(--line);stroke-width:2.5;transition:stroke .5s}.mpath{fill:none;stroke:var(--mute);stroke-width:3;stroke-dasharray:7 7;transition:stroke .5s}
 .mdash{fill:none;stroke:var(--mute);stroke-width:2;stroke-dasharray:4 6}.mk.hk .mbox,.mk.hk .mpath{stroke:var(--k)}.mk.hk .t1{fill:var(--k)}
 .mk.bk .mbox{stroke:var(--bad);animation:bk 1.2s ease-in-out infinite}@keyframes bk{50%{stroke-opacity:.3}}
+.mk.hy .mbox,.mk.hy .mpath{stroke:var(--al)}.mk.hy .t1{fill:var(--al)}.mk.rk .mbox{stroke:var(--bad)}.mk.hid{opacity:0}
+.brk{stroke:var(--bad);stroke-width:7;stroke-linecap:round;animation:bk 1.2s ease-in-out infinite}
+.tripd .h{animation:tripd 6.5s ease-in-out infinite!important}
+@keyframes tripd{0%{transform:translate(-170px,-95px);opacity:0}6%{opacity:1}18%{transform:translate(-125px,0)}32%,62%{transform:translate(0,0)}74%{transform:translate(120px,0)}86%{transform:translate(160px,-95px);opacity:1}95%,100%{transform:translate(160px,-95px);opacity:0}}
 .trip .h{animation:trip 6.5s ease-in-out infinite!important}.trip2 .h{animation:trip 6.5s ease-in-out -3.25s infinite!important}
 @keyframes trip{0%{transform:translate(0,0);opacity:0}6%{opacity:1}20%{transform:translate(55px,-120px)}35%,60%{transform:translate(270px,-132px)}72%{transform:translate(380px,-120px)}85%{transform:translate(430px,0);opacity:1}95%,100%{transform:translate(430px,0);opacity:0}}
 .retry .h{animation:retry 6s ease-in-out infinite!important}@keyframes retry{0%,24%{transform:translate(0,0)}38%,56%{transform:translate(-83px,8px)}72%,100%{transform:translate(0,0)}}
@@ -159,6 +163,7 @@ button:disabled{opacity:.35;cursor:default}button:hover:not(:disabled){backgroun
 <text class="f2" x="225" y="238" style="font-size:14px">fixed on the same branch</text>
 <text class="f3" x="380" y="294" fill="var(--k)" style="font-size:15px">✓ passes, now it can join</text></g>
 <g class="sc"><!-- E2 --></g>
+<g class="sc"><!-- U1 --></g><g class="sc"><!-- U2 --></g><g class="sc"><!-- U3 --></g><g class="sc"><!-- U4 --></g><g class="sc"><!-- U5 --></g><g class="sc"><!-- U6 --></g>
 <g class="mp" id="two">
 <path class="ln" d="M30 220H610"/><text x="40" y="196" class="m" style="text-anchor:start;font-size:15px">main</text>
 <path class="mdash" d="M320 226C320 300 175 300 175 380M320 226C320 300 465 300 465 380"/>
@@ -174,6 +179,18 @@ button:disabled{opacity:.35;cursor:default}button:hover:not(:disabled){backgroun
 <g class="mk" data-k="jn"><path class="mpath" d="M470 210H488C522 210 512 330 545 330"/><text id="jns" x="565" y="270" class="m" style="font-size:13px"></text></g>
 <g class="mk" data-k="pp"><path class="mdash" d="M240 334V420"/><rect class="mbox" x="60" y="420" width="230" height="110" rx="12"/><text class="t1" x="175" y="447" style="font-size:15px">pre-production</text><text id="pps" x="175" y="516" class="m" style="font-size:13px"></text></g>
 <g class="mk" data-k="pd"><path class="mdash" d="M465 334V420"/><rect class="mbox" x="330" y="420" width="270" height="110" rx="12"/><text class="t1" x="465" y="447" style="font-size:15px">production</text><text id="pds" x="465" y="516" class="m" style="font-size:13px"></text></g>
+</g>
+<g class="mp" id="hf">
+<path class="ln" d="M30 250H610"/><text x="40" y="282" class="m" style="text-anchor:start;font-size:14px">main</text>
+<g class="mk" data-k="wip"><path class="mpath" d="M90 250C112 250 106 150 136 150H214C244 150 238 250 260 250"/><path class="mpath" d="M330 250C352 250 346 150 376 150H454C484 150 478 250 500 250"/><text class="t1" id="hwl" x="295" y="118" style="font-size:14px"></text></g>
+<g class="mk" data-k="fx"><path class="mpath" d="M150 250C172 250 166 345 196 345H230"/><rect class="mbox" x="230" y="305" width="180" height="80" rx="12"/><path class="mpath" d="M410 345H434C464 345 458 250 480 250"/>
+<text class="t1" x="320" y="327" style="font-size:14px">test copy</text><text id="hfts" x="320" y="376" class="m" style="font-size:13px"></text><text id="hfl" x="222" y="374" class="al" style="text-anchor:end;font-size:14px"></text></g>
+<g class="mk" data-k="xpp"><path class="mdash" d="M100 256V430"/><rect class="mbox" x="40" y="430" width="250" height="110" rx="12"/><text class="t1" x="165" y="457" style="font-size:15px">pre-production</text><text id="hpp" x="165" y="528" class="m" style="font-size:13px"></text></g>
+<g class="mk" data-k="xpd"><path class="mdash" d="M560 256V430"/><rect class="mbox" x="330" y="430" width="270" height="110" rx="12"/><text class="t1" x="465" y="457" style="font-size:15px">production</text><text id="hpd" x="465" y="528" class="m" style="font-size:13px"></text></g>
+<g class="mk" data-k="tag"><path class="brk" d="M200 250H610"/><text x="405" y="222" style="fill:var(--bad);font-size:15px">main can’t ship right now</text>
+<circle cx="130" cy="250" r="11" fill="var(--al)"/><text x="130" y="222" class="al" style="font-size:14px">production’s version</text>
+<path class="mpath" style="stroke:var(--al)" d="M130 262C130 320 150 345 190 345H300C390 345 465 370 465 430"/><path class="mpath" style="stroke:var(--al)" d="M300 345C390 345 410 250 470 250"/>
+<text x="215" y="378" class="al" style="font-size:14px">emergency fix</text><text x="425" y="322" class="al" style="text-anchor:start;font-size:14px">same fix into main,</text><text x="425" y="342" class="al" style="text-anchor:start;font-size:14px">same day</text></g>
 </g>
 <g id="strip"></g>
 <g id="dots"></g>
@@ -197,6 +214,8 @@ const FP=[10,11,12,13],FQ=[14,15,16,17],JP=[10,12,13,15],JQ=[11,14,16,17];
 const feat=(i,c)=>FP.includes(i)?[...ppp(FP.indexOf(i)),1.2,'']:FQ.includes(i)?[...pdp(FQ.indexOf(i)),1.2,c]:bgd(i);
 const jf=(i,c)=>JP.includes(i)?[...ppp(JP.indexOf(i)),1.2,'']:JQ.includes(i)?[...pdp(JQ.indexOf(i)),1.2,c]:bgd(i);
 const OTH=[...Array(24).keys()].filter(i=>i<5||i>9);
+const hbg=i=>[40+mix(i)*570/23,250,.55,'dim'],hpp=k=>[165+(k-.5)*30,493],hpd=k=>[465+(k-.5)*30,493];
+const U=(o,x3)=>i=>o[i]||(i===2?[175,150,1.2,'']:i===12?[415,150,1.2,'']:i===3?x3:i===9?[...hpp(1),1.2,'']:hbg(i));
 const S=[
  {h:'Today: every change climbs three steps',s:'Each step is copied by hand. Some work gets left behind.',p:i=>{const j=mix(i);return j<13?[...heap(160,480,j,7),1,'']:j<19?[...heap(340,340,j-13,6),1,'']:j<22?[...heap(500,200,j-19,3),1,'']:[90+(j-22)*60,560,1,'dim fall']}},
  {h:'So we end up with three different products',s:'What passed in UAT is not quite what reaches production.',p:i=>{const j=mix(i);return j<10?[...sun(165,200,j),1,'']:j<17?[...sun(475,200,j-10),1,'']:[...sun(320,455,j-17),1,'']}},
@@ -225,23 +244,30 @@ const S=[
  {h:'5 · Whole Feature in: UAT on pre-production',s:'The other pieces joined the same way. QA runs the full check on pre-production and the PM signs. This is the one place UAT happens.',w:'QA, then the PM',mp:{hk:['pp'],t:{pps:'UAT · PM signs'}},p:i=>jf(i,'off')},
  {h:'6 · The PM flips the switch: launched',s:'Staff first, then everyone, on any day the PM picks. No copying, no release night.',w:'PM',mp:{hk:['pd'],t:{pds:'everyone · switch on'}},p:i=>jf(i,'')},
  {h:'If a test fails, it never reaches main',s:'Example: a KPC change to the SAFE invite email. The problem is found on its test copy, fixed on the same branch, and it joins only when it passes.',w:'Engineer, AI tester, QA',mp:{hk:['br','tc'],t:{tcs:'',bsub:''}},p:i=>i===0?[380,198,1.5,'retry']:JQ.includes(i)?[...pdp(JQ.indexOf(i)),1.2,'dim']:JP.includes(i)?[...ppp(JP.indexOf(i)),1.2,'dim']:bgd(i)},
- {h:'If something breaks after launch, switch it off',s:'The PM flips it off in seconds: no redeploy, no copying back. The fix is a new small branch, on the same path as every change.',w:'PM, then engineer',mp:{hk:['br'],bk:['pd'],t:{bsub:'the fix · new branch',pds:'switched off in seconds'}},p:i=>i===1?[255,210,1.4,'']:JQ.includes(i)?[...pdp(JQ.indexOf(i)),1.2,'off bad']:JP.includes(i)?[...ppp(JP.indexOf(i)),1.2,'dim']:bgd(i)}
+ {h:'If something breaks after launch, switch it off',s:'The PM flips it off in seconds: no redeploy, no copying back. The fix is a new small branch, on the same path as every change.',w:'PM, then engineer',mp:{hk:['br'],bk:['pd'],t:{bsub:'the fix · new branch',pds:'switched off in seconds'}},p:i=>i===1?[255,210,1.4,'']:JQ.includes(i)?[...pdp(JQ.indexOf(i)),1.2,'off bad']:JP.includes(i)?[...ppp(JP.indexOf(i)),1.2,'dim']:bgd(i)},
+ {h:'Surprise: something breaks in production',s:'Nobody saw it coming. Other work is half done on its own branches. Money, login, security or wrong data counts as urgent.',w:'3:00 pm · Tony and the PM call it urgent',hf:{bk:['xpd'],hid:['fx','tag'],t:{hwl:'other work, still on its branches',hpd:'something is wrong'}},p:U({4:[...hpp(0),1.2,'']},[...hpd(0),1.4,'bad'])},
+ {h:'First, stop the harm: switch it off',s:'The PM switches the Feature off in seconds. If the last update caused it, Tony rolls it back. No code yet.',w:'3:05 pm · PM, or Tony for a roll-back',hf:{rk:['xpd'],hid:['fx','tag'],t:{hwl:'other work, still on its branches',hpd:'switched off · harm stopped'}},p:U({4:[...hpp(0),1.2,'']},[...hpd(0),1.4,'off bad'])},
+ {h:'The fix: a new short branch from main',s:'Only the fix, so nothing half done comes with it. It goes first in line: the AI tester and QA check it on its own test copy.',w:'3:15 pm · engineer, AI tester, QA',hf:{hy:['fx'],dk:['wip'],rk:['xpd'],hid:['tag'],t:{hwl:'other work carries on',hfts:'AI tester ✓   QA ✓',hfl:'urgent fix',hpd:'switched off'}},p:U({5:[320,345,1.4,'flag tripd'],4:[...hpp(0),1.2,'']},[...hpd(0),1.4,'off bad'])},
+ {h:'Tony merges: production is fixed',s:'Main updates pre-production and production by itself. Unfinished Features go out too, but switched off, so customers can’t see them.',w:'4:15 pm · Tony',hf:{hk:['xpd','xpp'],dk:['fx'],hid:['tag'],t:{hwl:'other work carries on',hpd:'fixed ✓ · unfinished work stays off',hpp:'fixed ✓'}},p:U({5:[...hpd(0),1.3,'flag'],4:[...hpp(0),1.3,'flag'],8:[...hpd(1),1.2,'off']},[...hpd(0),1,'gone'])},
+ {h:'Other branches take in the fix',s:'Before joining main, they update from it, usually in minutes. Nothing is copied by hand. Then: an incident note, and a test so it can’t come back.',w:'Engineers · the AI sweep flags any branch without it',hf:{hk:['wip'],dk:['fx'],hid:['tag'],t:{hwl:'take in the fix, carry on',hpd:'fixed ✓',hpp:'fixed ✓'}},p:U({5:[...hpd(0),1.3,'flag'],4:[...hpp(0),1.3,'flag'],8:[...hpd(1),1.2,'off'],6:[199,150,.8,'flag'],7:[439,150,.8,'flag']},[...hpd(0),1,'gone'])},
+ {h:'Rare: main can’t ship right now',s:'Then fix the exact version production runs, and put the same fix into main the same day. Tony’s call, a few times a year at most.',w:'Tony decides',hf:{hid:['wip','fx'],t:{hpd:'emergency fix'}},p:i=>i===5?[300,345,1.4,'flag']:i===6?[...hpd(0),1.2,'flag']:i===7?[470,250,1.2,'flag']:hbg(i)}
 ];
 $('ticks').innerHTML=Array.from({length:10},(_,d)=>{const x=50+d*56;return `<path d="M${x} 312V326" stroke="var(--mute)" stroke-width="2"/><text x="${x}" y="350" class="m" style="font-size:13px">${['Mon','Tue','Wed','Thu','Fri'][d%5]}</text>`+(d%5===0?`<rect x="${x-34}" y="470" width="68" height="28" rx="14" fill="var(--ink)"/><text x="${x}" y="489" style="fill:var(--bg);font-size:13px">Monday</text><path d="M${x} 360V466" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="3 5"/>`:'')}).join('')+'<text x="190" y="555" class="m">week 1</text><text x="470" y="555" class="m">week 2</text>';
 $('dots').innerHTML=Array.from({length:N},(_,i)=>`<g class="p g${grp(i)}"><g class="h" style="animation-delay:-${(i*0.61)%4.2}s"><rect class="pv" x="-17" y="-17" width="34" height="34" rx="7" style="animation-delay:-${(i*0.61)%4.2}s"/><circle class="d" r="9"/></g></g>`).join('');
 const P=[...document.querySelectorAll('.p')],SC=[...document.querySelectorAll('.sc')],bar=$('bar');
-$('pips').innerHTML=S.map((_,i)=>(i===0?'<span class="part">Idea</span>':i===10?'<span class="part">Sprint</span>':i===19?'<span class="part">One change</span>':'')+`<button type="button" aria-label="Scene ${i+1} of ${S.length}"></button>`).join('');
+$('pips').innerHTML=S.map((_,i)=>(i===0?'<span class="part">Idea</span>':i===10?'<span class="part">Sprint</span>':i===19?'<span class="part">One change</span>':i===28?'<span class="part">Urgent fix</span>':'')+`<button type="button" aria-label="Scene ${i+1} of ${S.length}"></button>`).join('');
 const pips=[...$('pips').querySelectorAll('button')];
 const DN=['Mon','Tue','Wed','Thu','Fri'];
 function strip(s){const st=$('strip');st.classList.toggle('on',!!s.hl);if(!s.hl)return;st.innerHTML='<text x="168" y="50" class="m" style="font-size:14px">week 1</text><text x="418" y="50" class="m" style="font-size:14px">week 2</text>'+Array.from({length:11},(_,c)=>{const x=45+c*50;return `<rect class="cell${s.hl.includes(c)?' hl':''}" x="${x}" y="62" width="46" height="36" rx="6"/><text x="${x+23}" y="85" style="font-size:12px">${c<10?DN[c%5]:'later'}</text>`}).join('')+`<text x="320" y="122" fill="var(--k)" style="font-size:15px">${s.k}</text>`}
-function mapUpd(s){const mp=s.mp;$('map').classList.toggle('on',!!mp);const m=mp||{};document.querySelectorAll('.mk').forEach(g=>{const k=g.dataset.k;['hk','dk','bk'].forEach(c=>g.classList.toggle(c,(m[c]||[]).includes(k)))});const T={bsub:'1–2 days',tcs:'AI tester · QA',jns:'approved',pps:'testers · switch on',pds:'customers · switch off',...(m.t||{})};for(const k in T)$(k).textContent=T[k]}
+function mapUpd(s){const mp=s.mp;$('map').classList.toggle('on',!!mp);const m=mp||{};document.querySelectorAll('#map .mk').forEach(g=>{const k=g.dataset.k;['hk','dk','bk'].forEach(c=>g.classList.toggle(c,(m[c]||[]).includes(k)))});const T={bsub:'1–2 days',tcs:'AI tester · QA',jns:'approved',pps:'testers · switch on',pds:'customers · switch off',...(m.t||{})};for(const k in T)$(k).textContent=T[k]}
+function hfUpd(s){const h=s.hf;$('hf').classList.toggle('on',!!h);if(!h)return;document.querySelectorAll('#hf .mk').forEach(g=>{const k=g.dataset.k;['hk','dk','bk','hy','rk','hid'].forEach(c=>g.classList.toggle(c,(h[c]||[]).includes(k)))});const T={hwl:'',hfts:'',hfl:'',hpp:'',hpd:'',...(h.t||{})};for(const k in T)$(k).textContent=T[k]}
 let at=0,timer=null;
 function show(k){
  at=Math.max(0,Math.min(S.length-1,k));const s=S[at];
  SC.forEach((g,i)=>g.classList.toggle('on',i===at));
  P.forEach((g,i)=>{const[x,y,sc,c]=s.p(i);g.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${sc})`;g.setAttribute('class',`p g${grp(i)} ${c}`)});
  const t=$('txt');t.classList.remove('txt');void t.offsetWidth;t.classList.add('txt');
- $('h').textContent=s.h;$('sub').textContent=s.s;$('who').textContent=s.w||'';strip(s);mapUpd(s);$('two').classList.toggle('on',!!s.two);if(s.two)$('twop').textContent=s.two;$('twop').setAttribute('fill',s.two&&s.two.includes('ON')?'var(--k)':'var(--ink)');
+ $('h').textContent=s.h;$('sub').textContent=s.s;$('who').textContent=s.w||'';strip(s);mapUpd(s);hfUpd(s);$('two').classList.toggle('on',!!s.two);if(s.two)$('twop').textContent=s.two;$('twop').setAttribute('fill',s.two&&s.two.includes('ON')?'var(--k)':'var(--ink)');
  pips.forEach((b,i)=>b.setAttribute('aria-current',i===at));
  $('prev').disabled=!at;$('next').disabled=at===S.length-1;
 }
