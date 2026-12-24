@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>One line, switched on</title>
-<meta name="claude:search" content="An animated explainer of a proposed way to ship software, told with moving dots on a deep green stage. Today's changes climb three steps and get left behind; in the idea, every change takes a short loop through its own test copy and joins one line that is the live product, switched off until launch. A last part follows an urgent fix: switch off, then a new short branch first in line. Plays by itself, with Back and Next. Like a motion-graphics explainer of trunk-based development and feature switches.">
+<meta name="claude:search" content="An animated explainer of a proposed way to ship software, told with moving dots on a deep green stage. Today's changes climb three steps and get left behind; in the idea, every change takes a short loop through its own test copy and joins one line that is the live product, switched off until launch. Another part follows an urgent fix: switch off, then a new short branch first in line. The final part shows why bugs are found late, which tests run at each point, and which already run by themselves, exist but are not automatic, or still need building. Plays by itself, with Back and Next. Like a motion-graphics explainer of trunk-based development and feature switches.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#00391e;--ink:#f4faf6;--mute:#b4cbbe;--k:#5fe0a0;--m:#ffb08f;--pl:#e9f2ff;--al:#ffd84d;--bad:#ff7d7d;--line:#3d7758}
@@ -62,6 +62,9 @@ text{fill:var(--ink);text-anchor:middle}.m{fill:var(--mute);font-weight:400}.al{
 #strip{opacity:0;transition:opacity .5s}#strip.on{opacity:1}
 .cell{fill:#0a4a2b;stroke:var(--line);stroke-width:1.5;transition:fill .5s,stroke .5s}.cell.hl{fill:#5fe0a055;stroke:var(--k);stroke-width:2.5}
 #who{display:inline-block;margin-top:14px;font-size:15px;color:var(--bg);background:var(--k);border-radius:999px;padding:4px 14px;font-weight:600}#who:empty{display:none}
+.p.tr .d{fill:var(--k);stroke:var(--k)}.p.ts .d{fill:var(--bg);stroke:var(--k)}.p.tn .d{fill:var(--bg);stroke:var(--al);stroke-dasharray:3.5 3}.p.th .d{fill:var(--pl);stroke:var(--pl)}.p.tb .d{fill:var(--bad);stroke:var(--bad)}
+.key[hidden]{display:none}.key .o{background:none;border:3px solid var(--k)}.key .n{background:none;border:3px dashed var(--al)}
+.st{fill:#0a4a2b;stroke:var(--line);stroke-width:2.5}.st.on{stroke:var(--k);stroke-width:4}
 .part{font-size:13px;color:var(--mute);padding:0 4px}
 .pill{fill:none;stroke:var(--ink);stroke-width:2.5}
 nav{position:fixed;inset:auto 0 0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;padding:12px;background:linear-gradient(transparent,var(--bg) 35%)}
@@ -69,9 +72,10 @@ button{font:600 17px/1.2 Inter,sans-serif;color:var(--ink);cursor:pointer;min-he
 button:disabled{opacity:.35;cursor:default}button:hover:not(:disabled){background:#0f5c36}
 #play{border-color:var(--k)}
 :focus-visible{outline:3px solid var(--k);outline-offset:3px}
-.pips{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;align-items:center;padding:0 6px}
-.pips button{width:11px;height:11px;min-height:0;padding:0;border-radius:50%;background:var(--line);border:0}
-.pips button[aria-current=true]{background:var(--k);width:26px;border-radius:6px}
+.pips{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;align-items:center;padding:0 4px}
+.pips button{width:9px;height:9px;min-height:0;padding:0;border-radius:50%;background:var(--line);border:0}
+.pips button[aria-current=true]{background:var(--k);width:22px;border-radius:6px}
+@media(max-width:899px){.pips{order:3;width:100%;row-gap:7px}main{padding-bottom:150px}}
 .bar{position:fixed;left:0;bottom:0;height:3px;background:var(--k);width:0}
 @media(min-width:900px){main{grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:56px;align-content:center;align-items:center}svg{max-height:76vh}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.pv{opacity:1}}
@@ -79,7 +83,8 @@ button:disabled{opacity:.35;cursor:default}button:hover:not(:disabled){backgroun
 <main>
 <div>
 <div class="txt" id="txt"><h1 id="h">Today: every change climbs three steps</h1><p id="sub"></p><span id="who"></span></div>
-<div class="key"><span><i style="background:var(--k)"></i>a KPC change</span><span><i style="background:var(--m)"></i>a MYOB change</span><span><i style="background:var(--pl)"></i>Platform or Design</span></div>
+<div class="key" id="pkey"><span><i style="background:var(--k)"></i>a KPC change</span><span><i style="background:var(--m)"></i>a MYOB change</span><span><i style="background:var(--pl)"></i>Platform or Design</span></div>
+<div class="key" id="tkey" hidden><span><i style="background:var(--k)"></i>runs by itself today</span><span><i class="o"></i>we have it, not automatic yet</span><span><i class="n"></i>to build</span><span><i style="background:var(--pl)"></i>done by people</span></div>
 </div>
 <svg viewBox="0 0 640 600" role="img" aria-labelledby="cap"><title id="cap">Dots are changes to the product. They regroup at each step to show how work reaches customers.</title>
 <g class="sc"><!-- 0 ladder -->
@@ -192,6 +197,7 @@ button:disabled{opacity:.35;cursor:default}button:hover:not(:disabled){backgroun
 <path class="mpath" style="stroke:var(--al)" d="M130 262C130 320 150 345 190 345H300C390 345 465 370 465 430"/><path class="mpath" style="stroke:var(--al)" d="M300 345C390 345 410 250 470 250"/>
 <text x="215" y="378" class="al" style="font-size:14px">emergency fix</text><text x="425" y="322" class="al" style="text-anchor:start;font-size:14px">same fix into main,</text><text x="425" y="342" class="al" style="text-anchor:start;font-size:14px">same day</text></g>
 </g>
+<g class="mp" id="tst"></g>
 <g id="strip"></g>
 <g id="dots"></g>
 </svg>
@@ -216,6 +222,25 @@ const jf=(i,c)=>JP.includes(i)?[...ppp(JP.indexOf(i)),1.2,'']:JQ.includes(i)?[..
 const OTH=[...Array(24).keys()].filter(i=>i<5||i>9);
 const hbg=i=>[40+mix(i)*570/23,250,.55,'dim'],hpp=k=>[165+(k-.5)*30,493],hpd=k=>[465+(k-.5)*30,493];
 const U=(o,x3)=>i=>o[i]||(i===2?[175,150,1.2,'']:i===12?[415,150,1.2,'']:i===3?x3:i===9?[...hpp(1),1.2,'']:hbg(i));
+// Tests part: one dot per kind of test. [name, status, point, plain meaning]. Status: r runs by itself today, s we have it but it is not automatic everywhere, n to build, h people.
+const TP=['PR opens','test copy','joins main','pre-production','production','every night'];
+const TT=[['Unit tests · customer website','r',0,'run on every push today'],['Unit tests · gateway','r',0,'run on every push today'],['Unit tests · API','s',0,'1,700+ written, run by hand'],['Unit tests · admin','s',0,'228 test files written, switched off'],
+ ['Build check','s',0,'does each app still build? today only at release'],['Route check','s',0,'is every new API address in the gateway too?'],['Database change check','n',0,'can old and new code both run on it?'],['Code scan','r',0,'SonarCloud looks for bugs, on three of four apps'],['AI code review','r',0,'Claude comments; it doesn’t block the PR'],
+ ['Smoke test','s',1,'do the main screens open, with no blanks?'],['End-to-end test','s',1,'log in, invest, trade, wallet: start to finish'],['AI tester','n',1,'clicks through this change, records a video'],['QA test, by a person','h',1,'the things a script can’t judge'],
+ ['Regression test','s',2,'all the PR tests again, on the joined code'],['Integration test','n',2,'do website, admin, gateway and API connect?'],['Migration test','n',2,'run the database change on a copy first'],
+ ['Feature test, by QA','h',3,'all the pieces, start to finish'],['UAT, signed by the PM','h',3,'is it what we asked for?'],['Switch test','n',3,'on works; off hides it fully, money included'],['Payment test','n',3,'in the provider’s test mode, no real money'],
+ ['Version check','r',4,'is the right version live?'],['Smoke test, on the real site','n',4,'do pages open, does login work?'],
+ ['Full end-to-end run','s',5,'every main journey; we have some, more to add'],['Load test','s',5,'can it take many people at once?']];
+const TB=[['The customer website kept crashing','smoke test'],['One fix stopped every website build','build check'],['Issuers couldn’t edit a draft dividend','route check'],['Resubmitting a form opened it blank','end-to-end test'],['A database change never ran on staging','migration test']];
+const TG='rsnh',TGK=TT.map((x,i)=>TT.slice(0,i).filter(y=>y[1]===x[1]).length),TW=['on the PR','test copy','in UAT','by customers'];
+const tx=q=>60+q*104,ty=k=>214+k*80,gy=g=>78+g*142;
+const tIn=(v,i)=>TT[i][2]===v.q&&(v.b===undefined||(i>=v.a&&i<v.b)),tCur=v=>TT.map((_,i)=>i).filter(i=>tIn(v,i));
+const tPark=(v,i)=>{const L=TT.map((_,j)=>j).filter(j=>TT[j][2]===TT[i][2]&&!tIn(v,j)),k=L.indexOf(i),a=k*2.4,r=8.5*Math.sqrt(k+.3);return[tx(TT[i][2])+r*Math.cos(a),84+r*Math.sin(a),.5,'t'+TT[i][1]+' dim']};
+const tStop=v=>i=>tIn(v,i)?[46,ty(tCur(v).indexOf(i))+4,1.8,'t'+TT[i][1]]:tPark(v,i);
+const tRepo=i=>{const b=i%4,k=i/4|0;return[(b%2?475:165)+(k-2.5)*34,b<2?186:446,1.25,b<2?'tr':'ts']};
+const tSum=i=>[150+TGK[i]*46,gy(TG.indexOf(TT[i][1]))+34,1.45,'t'+TT[i][1]];
+const tFound=N=>i=>{let j=mix(i),c=0;while(j>=N[c])j-=N[c++];return[...heap(92+c*152,330,j,4,30),1.3,c>1?'tb':'tr']};
+const tBugs=i=>i<5?[46,96+i*102,1.8,'tb']:[46,96+(i%5)*102,.5,'gone'];
 const S=[
  {h:'Today: every change climbs three steps',s:'Each step is copied by hand. Some work gets left behind.',p:i=>{const j=mix(i);return j<13?[...heap(160,480,j,7),1,'']:j<19?[...heap(340,340,j-13,6),1,'']:j<22?[...heap(500,200,j-19,3),1,'']:[90+(j-22)*60,560,1,'dim fall']}},
  {h:'So we end up with three different products',s:'What passed in UAT is not quite what reaches production.',p:i=>{const j=mix(i);return j<10?[...sun(165,200,j),1,'']:j<17?[...sun(475,200,j-10),1,'']:[...sun(320,455,j-17),1,'']}},
@@ -250,24 +275,44 @@ const S=[
  {h:'The fix: a new short branch from main',s:'Only the fix, so nothing half done comes with it. It goes first in line: the AI tester and QA check it on its own test copy.',w:'3:15 pm · engineer, AI tester, QA',hf:{hy:['fx'],dk:['wip'],rk:['xpd'],hid:['tag'],t:{hwl:'other work carries on',hfts:'AI tester ✓   QA ✓',hfl:'urgent fix',hpd:'switched off'}},p:U({5:[320,345,1.4,'flag tripd'],4:[...hpp(0),1.2,'']},[...hpd(0),1.4,'off bad'])},
  {h:'Tony merges: production is fixed',s:'Main updates pre-production and production by itself. Unfinished Features go out too, but switched off, so customers can’t see them.',w:'4:15 pm · Tony',hf:{hk:['xpd','xpp'],dk:['fx'],hid:['tag'],t:{hwl:'other work carries on',hpd:'fixed ✓ · unfinished work stays off',hpp:'fixed ✓'}},p:U({5:[...hpd(0),1.3,'flag'],4:[...hpp(0),1.3,'flag'],8:[...hpd(1),1.2,'off']},[...hpd(0),1,'gone'])},
  {h:'Other branches take in the fix',s:'Before joining main, they update from it, usually in minutes. Nothing is copied by hand. Then: an incident note, and a test so it can’t come back.',w:'Engineers · the AI sweep flags any branch without it',hf:{hk:['wip'],dk:['fx'],hid:['tag'],t:{hwl:'take in the fix, carry on',hpd:'fixed ✓',hpp:'fixed ✓'}},p:U({5:[...hpd(0),1.3,'flag'],4:[...hpp(0),1.3,'flag'],8:[...hpd(1),1.2,'off'],6:[199,150,.8,'flag'],7:[439,150,.8,'flag']},[...hpd(0),1,'gone'])},
- {h:'Rare: main can’t ship right now',s:'Then fix the exact version production runs, and put the same fix into main the same day. Tony’s call, a few times a year at most.',w:'Tony decides',hf:{hid:['wip','fx'],t:{hpd:'emergency fix'}},p:i=>i===5?[300,345,1.4,'flag']:i===6?[...hpd(0),1.2,'flag']:i===7?[470,250,1.2,'flag']:hbg(i)}
+ {h:'Rare: main can’t ship right now',s:'Then fix the exact version production runs, and put the same fix into main the same day. Tony’s call, a few times a year at most.',w:'Tony decides',hf:{hid:['wip','fx'],t:{hpd:'emergency fix'}},p:i=>i===5?[300,345,1.4,'flag']:i===6?[...hpd(0),1.2,'flag']:i===7?[470,250,1.2,'flag']:hbg(i)},
+ {h:'The problem: we find too many bugs late',s:'In UAT, or after customers do. By then the engineer has moved on, and the fix climbs every step again.',w:'Today',tt:'late',p:tFound([3,0,11,10])},
+ {h:'Five real bugs a test could have caught',s:'All from our own work since August. None of them needed a clever test, just one that runs by itself.',tt:'bugs',p:tBugs},
+ {h:'Tests today: two of four apps run their unit tests',s:'A unit test checks one small piece of code by itself, like “is the fee added up right?”. API and admin have them, but nothing runs them for us.',w:'Today',tt:'repo',p:tRepo},
+ {h:'1 · The PR opens: unit tests',s:'Each checks one small piece of code, in seconds. All four apps should run theirs. If one fails, the PR can’t join main.',w:'Automatic · again when new code is added',tt:{q:0,a:0,b:4},p:tStop({q:0,a:0,b:4})},
+ {h:'1 · The PR opens: checks around the code',s:'Unit tests don’t see these: does it build, is it safe, does it fit the gateway and the database?',w:'Automatic · all within about 10 minutes',tt:{q:0,a:4,b:9},p:tStop({q:0,a:4,b:9})},
+ {h:'2 · Its test copy: use it like a customer',s:'A smoke test is quick: does it open at all? An end-to-end test does a whole journey in a real browser.',w:'Automatic, then QA · once the PR is ready for review',tt:{q:1},p:tStop({q:1})},
+ {h:'3 · It joins main: check it all together',s:'Two PRs can each pass alone and still break something together. If this fails, nothing is released.',w:'Automatic · after every merge',tt:{q:2},p:tStop({q:2})},
+ {h:'4 · Pre-production: the whole Feature',s:'All its pieces together, used the way a customer would.',w:'QA, then the PM signs',tt:{q:3},p:tStop({q:3})},
+ {h:'5 · Production: a quick health check',s:'Right after each release. If it fails, go back to the last good version.',w:'Automatic · minutes after each release',tt:{q:4},p:tStop({q:4})},
+ {h:'Every night: the slow ones',s:'Too slow for every PR. We find the problem in the morning, before customers do.',w:'Automatic · load test before big launches',tt:{q:5},p:tStop({q:5})},
+ {h:'The gap: switch on what we have, then build the rest',s:'Start with the API and admin unit tests, then smoke and end-to-end tests. The AI tester and database tests come next.',w:'An idea to discuss',tt:'sum',p:tSum},
+ {h:'Once we have this: found early, fixed the same day',s:'Tests won’t catch everything. Whether a Feature is right for customers is still for QA and the PM.',w:'What we are aiming for',tt:'early',p:tFound([13,7,3,1])}
 ];
 $('ticks').innerHTML=Array.from({length:10},(_,d)=>{const x=50+d*56;return `<path d="M${x} 312V326" stroke="var(--mute)" stroke-width="2"/><text x="${x}" y="350" class="m" style="font-size:13px">${['Mon','Tue','Wed','Thu','Fri'][d%5]}</text>`+(d%5===0?`<rect x="${x-34}" y="470" width="68" height="28" rx="14" fill="var(--ink)"/><text x="${x}" y="489" style="fill:var(--bg);font-size:13px">Monday</text><path d="M${x} 360V466" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="3 5"/>`:'')}).join('')+'<text x="190" y="555" class="m">week 1</text><text x="470" y="555" class="m">week 2</text>';
 $('dots').innerHTML=Array.from({length:N},(_,i)=>`<g class="p g${grp(i)}"><g class="h" style="animation-delay:-${(i*0.61)%4.2}s"><rect class="pv" x="-17" y="-17" width="34" height="34" rx="7" style="animation-delay:-${(i*0.61)%4.2}s"/><circle class="d" r="9"/></g></g>`).join('');
 const P=[...document.querySelectorAll('.p')],SC=[...document.querySelectorAll('.sc')],bar=$('bar');
-$('pips').innerHTML=S.map((_,i)=>(i===0?'<span class="part">Idea</span>':i===10?'<span class="part">Sprint</span>':i===19?'<span class="part">One change</span>':i===28?'<span class="part">Urgent fix</span>':'')+`<button type="button" aria-label="Scene ${i+1} of ${S.length}"></button>`).join('');
+$('pips').innerHTML=S.map((_,i)=>(i===0?'<span class="part">Idea</span>':i===10?'<span class="part">Sprint</span>':i===19?'<span class="part">One change</span>':i===28?'<span class="part">Urgent fix</span>':i===34?'<span class="part">Tests</span>':'')+`<button type="button" aria-label="Scene ${i+1} of ${S.length}"></button>`).join('');
 const pips=[...$('pips').querySelectorAll('button')];
 const DN=['Mon','Tue','Wed','Thu','Fri'];
 function strip(s){const st=$('strip');st.classList.toggle('on',!!s.hl);if(!s.hl)return;st.innerHTML='<text x="168" y="50" class="m" style="font-size:14px">week 1</text><text x="418" y="50" class="m" style="font-size:14px">week 2</text>'+Array.from({length:11},(_,c)=>{const x=45+c*50;return `<rect class="cell${s.hl.includes(c)?' hl':''}" x="${x}" y="62" width="46" height="36" rx="6"/><text x="${x+23}" y="85" style="font-size:12px">${c<10?DN[c%5]:'later'}</text>`}).join('')+`<text x="320" y="122" fill="var(--k)" style="font-size:15px">${s.k}</text>`}
 function mapUpd(s){const mp=s.mp;$('map').classList.toggle('on',!!mp);const m=mp||{};document.querySelectorAll('#map .mk').forEach(g=>{const k=g.dataset.k;['hk','dk','bk'].forEach(c=>g.classList.toggle(c,(m[c]||[]).includes(k)))});const T={bsub:'1–2 days',tcs:'AI tester · QA',jns:'approved',pps:'testers · switch on',pds:'customers · switch off',...(m.t||{})};for(const k in T)$(k).textContent=T[k]}
 function hfUpd(s){const h=s.hf;$('hf').classList.toggle('on',!!h);if(!h)return;document.querySelectorAll('#hf .mk').forEach(g=>{const k=g.dataset.k;['hk','dk','bk','hy','rk','hid'].forEach(c=>g.classList.toggle(c,(h[c]||[]).includes(k)))});const T={hwl:'',hfts:'',hfl:'',hpp:'',hpd:'',...(h.t||{})};for(const k in T)$(k).textContent=T[k]}
+function tstUpd(s){const v=s.tt,on=v!==undefined,g=$('tst'),pt=v&&v.q!==undefined;g.classList.toggle('on',on);$('tkey').hidden=!(pt||v==='repo');$('pkey').hidden=on;if(!on)return;
+ const T=(x,y,z,c,o)=>`<text x="${x}" y="${y}"${c?` class="${c}"`:''} style="${o||''}">${z}</text>`,L='text-anchor:start;font-size:';
+ g.innerHTML=pt?`<path class="mdash" d="M60 84H580"/>`+TP.map((a,q)=>`<circle class="st${q===v.q?' on':''}" cx="${tx(q)}" cy="84" r="27"/>`+T(q===5?606:tx(q),q%2?136:44,a,q===v.q?'':'m',`font-size:18px;${q===5?'text-anchor:end;':''}${q===v.q?'fill:var(--k)':''}`)).join('')+tCur(v).map((i,k)=>T(84,ty(k),TT[i][0],'',L+'25px')+T(84,ty(k)+28,TT[i][3],'m',L+'20px')).join('')
+ :v==='repo'?[['Customer website','run on every push'],['Gateway','run on every push'],['API','1,700+, run by hand'],['Admin','228 files, switched off']].map(([a,b],k)=>{const x=k%2?475:165,y=k<2?60:320;return `<rect class="st${k<2?' on':''}" x="${x-145}" y="${y}" width="290" height="205" rx="16"/>`+T(x,y+50,a,'','font-size:23px')+T(x,y+176,b,'m','font-size:19px')}).join('')
+ :v==='sum'?['run by themselves today','we have, but not automatic yet','to build','done by people, and stay that way'].map((a,k)=>T(66,gy(k)+30,TT.filter(x=>x[1]===TG[k]).length,'','font:600 62px Poppins,Inter,sans-serif')+T(136,gy(k)-4,a,'',L+'22px')).join('')
+ :v==='bugs'?TB.map(([a,b],k)=>T(84,92+k*102,a,'',L+'25px')+T(84,122+k*102,'could be caught by: '+b,'',L+'20px;fill:var(--k)')).join('')
+ :T(320,96,v==='late'?'where bugs are found today':'where bugs should be found','','font-size:23px')+`<path class="plat" d="M24 338H616"/>`+TW.map((a,c)=>T(92+c*152,372,v==='late'&&c===1?'no test copy':a,v==='late'&&c===1?'m':'','font-size:20px')).join('')+T(320,410,'a picture of the idea, not a count','m','font-size:17px')
+ +(v==='late'?[['The fix takes days, not minutes'],['It waits for everyone else’s work']]:[['Found in minutes, by the person who wrote it'],['A failed test keeps the bug out of main'],['QA spends time on what’s new, not re-checking']]).map(([a],k)=>T(320,472+k*42,a,'','font-size:23px'+(v==='late'?'':';fill:var(--k)'))).join('')}
 let at=0,timer=null;
 function show(k){
  at=Math.max(0,Math.min(S.length-1,k));const s=S[at];
  SC.forEach((g,i)=>g.classList.toggle('on',i===at));
  P.forEach((g,i)=>{const[x,y,sc,c]=s.p(i);g.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${sc})`;g.setAttribute('class',`p g${grp(i)} ${c}`)});
  const t=$('txt');t.classList.remove('txt');void t.offsetWidth;t.classList.add('txt');
- $('h').textContent=s.h;$('sub').textContent=s.s;$('who').textContent=s.w||'';strip(s);mapUpd(s);hfUpd(s);$('two').classList.toggle('on',!!s.two);if(s.two)$('twop').textContent=s.two;$('twop').setAttribute('fill',s.two&&s.two.includes('ON')?'var(--k)':'var(--ink)');
+ $('h').textContent=s.h;$('sub').textContent=s.s;$('who').textContent=s.w||'';strip(s);mapUpd(s);hfUpd(s);tstUpd(s);$('two').classList.toggle('on',!!s.two);if(s.two)$('twop').textContent=s.two;$('twop').setAttribute('fill',s.two&&s.two.includes('ON')?'var(--k)':'var(--ink)');
  pips.forEach((b,i)=>b.setAttribute('aria-current',i===at));
  $('prev').disabled=!at;$('next').disabled=at===S.length-1;
 }
@@ -278,7 +323,9 @@ function play(){if(timer)return stop();if(at===S.length-1)show(0);$('play').text
 $('prev').onclick=()=>{stop();show(at-1)};$('next').onclick=()=>{stop();show(at+1)};$('play').onclick=play;
 pips.forEach((b,i)=>b.onclick=()=>{stop();show(i)});
 addEventListener('keydown',e=>{if(e.key==='ArrowRight'){stop();show(at+1)}else if(e.key==='ArrowLeft'){stop();show(at-1)}else if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();play()}});
-show(0);
+const PART={idea:0,sprint:10,change:19,urgent:28,tests:34},go=()=>PART[location.hash.slice(1)];
+addEventListener('hashchange',()=>{const k=go();if(k!==undefined){stop();show(k)}});
+show(go()||0);
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)play();else stop();
 }
 </script></body></html>
